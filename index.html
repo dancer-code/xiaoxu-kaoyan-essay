@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>小许专属 · 考研英一作文完整分级抽背器</title>
+<style>
+  :root {
+    --bg-grad: linear-gradient(180deg, #e5f2ff 0%, #f6faff 42%, #ffffff 100%);
+    --card: #ffffff;
+    --sky-50: #eff6ff;
+    --sky-100: #dbeafe;
+    --sky-200: #bfdbfe;
+    --sky-400: #60a5fa;
+    --sky-500: #3b82f6;
+    --sky-600: #2563eb;
+    --sky-900: #1e3a5f;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dceafe;
+    --red: #f43f5e;
+    --red-bg: #fff1f2;
+    --amber: #f59e0b;
+    --amber-bg: #fffbeb;
+    --green: #10b981;
+    --green-bg: #ecfdf5;
+    --purple: #7c3aed;
+    --purple-bg: #f5f3ff;
+    --shadow: 0 8px 24px rgba(59, 130, 246, 0.08);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  .app {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 14px 14px 96px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 55%, #38bdf8 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 18px 18px 16px;
+    box-shadow: 0 10px 28px rgba(59, 130, 246, 0.24);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "☁️";
+    position: absolute;
+    right: 16px;
+    top: 10px;
+    font-size: 40px;
+    opacity: 0.28;
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(6px);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .hero h1 {
+    margin: 8px 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.95;
+  }
+
+  /* Dashboard */
+  .dash {
+    margin-top: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+    box-shadow: var(--shadow);
+  }
+  .dash-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .dash-stats {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .pill-red { background: var(--red-bg); color: var(--red); }
+  .pill-amber { background: var(--amber-bg); color: #b45309; }
+  .pill-green { background: var(--green-bg); color: #047857; }
+
+  .sprint-btn {
+    border: none;
+    background: linear-gradient(135deg, #f43f5e, #fb7185);
+    color: #fff;
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(244, 63, 94, 0.28);
+  }
+  .sprint-btn.active {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    box-shadow: 0 4px 12px rgba(30, 41, 59, 0.25);
+  }
+  .sprint-btn:active { transform: scale(0.96); }
+
+  .progress-wrap { margin-top: 10px; }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--sky-100);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #60a5fa, #10b981);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  /* 4 Priority Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 12px;
+    background: rgba(255,255,255,0.82);
+    padding: 5px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+  }
+  .tab {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 4px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .tab small { display: block; font-size: 10px; font-weight: 600; opacity: 0.85; margin-top: 2px; }
+  .tab.active {
+    background: var(--sky-500);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.25);
+  }
+  .tab[data-tab="t2"].active {
+    background: var(--purple);
+    box-shadow: 0 4px 10px rgba(124, 58, 237, 0.24);
+  }
+
+  /* Tier Banner */
+  .tier-banner {
+    margin-top: 10px;
+    padding: 10px 13px;
+    border-radius: 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--sky-900);
+  }
+  .tier-banner.t2-banner {
+    background: var(--purple-bg);
+    border-color: #ddd6fe;
+    color: #5b21b6;
+  }
+
+  /* Sticky Controls */
+  .controls {
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 10px 12px;
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.08);
+  }
+  .stage-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .stage-btn {
+    border: 1.5px solid var(--sky-200);
+    background: var(--sky-50);
+    color: var(--sky-900);
+    padding: 8px 6px;
+    border-radius: 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .stage-btn.active {
+    background: var(--sky-600);
+    border-color: var(--sky-600);
+    color: #fff;
+  }
+  .cat-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    max-width: 100%;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--sky-100);
+    border-color: var(--sky-400);
+    color: var(--sky-900);
+  }
+  .mini-tools { display: flex; gap: 6px; align-items: center; }
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--sky-900);
+    padding: 4px 9px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mini-btn.active {
+    background: var(--sky-100);
+    border-color: var(--sky-500);
+    color: var(--sky-600);
+  }
+
+  /* Cards */
+  .card-list { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 15px 14px;
+    box-shadow: var(--shadow);
+  }
+  .card.status-red { border-color: #fda4af; }
+  .card.status-amber { border-color: #fcd34d; }
+  .card.status-green { border-color: #6ee7b7; }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .card-title { font-size: 15px; font-weight: 800; color: var(--sky-900); margin: 0; }
+  .card-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+  .tag {
+    font-size: 11px; font-weight: 700; padding: 2px 8px;
+    border-radius: 999px; background: var(--sky-50); color: var(--sky-600);
+  }
+  .tag-t2 { background: var(--purple-bg); color: var(--purple); }
+  .tag-reuse { background: #f0fdf4; color: #15803d; }
+
+  .speak-btn {
+    border: 1px solid var(--sky-200);
+    background: var(--sky-50);
+    color: var(--sky-600);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .sent-box {
+    margin-top: 11px;
+    background: #f8fbff;
+    border: 1px solid #e2eeff;
+    border-radius: 14px;
+    padding: 13px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: #0f172a;
+    word-break: break-word;
+  }
+  .para-sep {
+    display: block;
+    height: 1px;
+    background: #dbeafe;
+    margin: 9px 0;
+  }
+  .slot-pill {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 0 6px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 2px;
+    line-height: 1.55;
+  }
+  .chunk-sep { color: #60a5fa; font-weight: 800; margin: 0 3px; }
+  .kw-hl {
+    background: #fef3c7; color: #92400e;
+    padding: 0 4px; border-radius: 5px; font-weight: 700;
+  }
+
+  .blank-input {
+    display: inline-block;
+    border: none;
+    border-bottom: 2px solid var(--sky-500);
+    background: #ffffff;
+    border-radius: 6px 6px 2px 2px;
+    padding: 1px 6px;
+    margin: 0 2px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--sky-900);
+    outline: none;
+    text-align: center;
+  }
+  .blank-input:focus { background: #eff6ff; border-bottom-color: #1d4ed8; }
+  .blank-input.ok { background: #ecfdf5; border-bottom-color: #10b981; color: #047857; }
+  .blank-input.err { background: #fff1f2; border-bottom-color: #f43f5e; color: #be123c; }
+
+  .logic-box {
+    background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+    border: 1.5px dashed #93c5fd;
+    border-radius: 13px;
+    padding: 12px 13px;
+    margin-top: 11px;
+  }
+  .logic-title { font-size: 12px; font-weight: 800; color: var(--sky-600); margin-bottom: 4px; }
+  .logic-text { font-size: 14.5px; font-weight: 700; color: var(--sky-900); }
+  .recall-area {
+    width: 100%; margin-top: 9px; border: 1px solid var(--sky-200);
+    border-radius: 10px; padding: 9px 10px; font-size: 14px; font-family: inherit;
+    resize: vertical; min-height: 54px; background: #fff; outline: none;
+  }
+
+  .cn-box { margin-top: 9px; font-size: 13.5px; color: #475569; padding: 0 2px; }
+  .tip-box {
+    margin-top: 8px; background: #fffbeb; border-left: 3px solid #f59e0b;
+    padding: 7px 10px; border-radius: 0 9px 9px 0; font-size: 12.5px; color: #92400e;
+  }
+  .card-actions-top { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .ghost-btn {
+    border: 1px solid var(--sky-200); background: #fff; color: var(--sky-600);
+    padding: 6px 11px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+
+  .rate-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--border);
+  }
+  .rate-btn {
+    border: 1.5px solid transparent; border-radius: 12px; padding: 9px 6px;
+    font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .rate-red { background: var(--red-bg); color: var(--red); border-color: #fecdd3; }
+  .rate-red.selected { background: var(--red); color: #fff; border-color: var(--red); }
+  .rate-amber { background: var(--amber-bg); color: #b45309; border-color: #fde68a; }
+  .rate-amber.selected { background: var(--amber); color: #fff; border-color: var(--amber); }
+  .rate-green { background: var(--green-bg); color: #047857; border-color: #a7f3d0; }
+  .rate-green.selected { background: var(--green); color: #fff; border-color: var(--green); }
+
+  /* Drill & Vocab */
+  .drill-card {
+    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+    border: 1.5px solid var(--sky-200); border-radius: 20px; padding: 16px; box-shadow: var(--shadow);
+  }
+  .drill-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .primary-btn {
+    border: none; background: var(--sky-500); color: #fff; padding: 9px 15px;
+    border-radius: 12px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+  }
+  .timer-pill {
+    font-size: 15px; font-weight: 800; color: var(--sky-600); background: #fff;
+    border: 1.5px solid var(--sky-200); padding: 5px 12px; border-radius: 999px;
+  }
+  .slot-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .slot-chip {
+    background: #fff; border: 1px solid var(--sky-200); color: var(--sky-900);
+    padding: 5px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .bank-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px; margin-top: 12px; box-shadow: var(--shadow);
+  }
+  .bank-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 8px; margin-top: 10px;
+  }
+  .word-item {
+    background: #f8fbff; border: 1px solid #e2eeff; border-radius: 11px;
+    padding: 8px 10px; cursor: pointer;
+  }
+  .word-item:active { background: var(--sky-100); }
+  .word-en { font-size: 13.5px; font-weight: 700; color: var(--sky-900); }
+  .word-cn { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(90px);
+    background: rgba(30, 58, 95, 0.95); color: #fff; padding: 11px 18px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 600; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); z-index: 99; max-width: 90vw; text-align: center;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  .empty-state {
+    background: #fff; border: 1.5px dashed var(--sky-200); border-radius: 18px;
+    padding: 32px 18px; text-align: center; margin-top: 16px;
+  }
+  .footer-note { margin-top: 24px; text-align: center; font-size: 12px; color: var(--muted); }
+  .footer-note button {
+    background: none; border: none; color: var(--sky-600); text-decoration: underline;
+    cursor: pointer; font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hero">
+    <div class="hero-badge">☁️ 小许专属 · 无删减完整分级版</div>
+    <h1>考研英一作文 · 四阶科学抽背器</h1>
+    <p>完整保留三份资料全部 31 套大/小作文模板 + 29 个时代社会背景 + 5 大押题词库，一字不删！按重要度分 T0/T1/T2 三个训练区，先背核心绝不焦虑。</p>
+  </div>
+
+  <div class="dash">
+    <div class="dash-top">
+      <div class="dash-stats" id="dashStats"></div>
+      <button class="sprint-btn" id="sprintBtn" onclick="toggleSprint()">⚡ 睡前核心急救速通</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span id="progressLabel">统计中...</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="tabs" id="mainTabs">
+    <button class="tab active" data-tab="t0" onclick="setTab('t0')">🔥 T0 母骨架<small>14句必背底座</small></button>
+    <button class="tab" data-tab="t1" onclick="setTab('t1')">⭐ T1 核心高频<small>大7+小10必考</small></button>
+    <button class="tab" data-tab="t2" onclick="setTab('t2')">📦 T2 进阶兜底<small>大2+小12防冷门</small></button>
+    <button class="tab" data-tab="drill" onclick="setTab('drill')">🎯 30秒套题<small>背景+押题全词库</small></button>
+  </div>
+
+  <div id="tierBanner"></div>
+
+  <div class="controls" id="controlsBar">
+    <div class="stage-row">
+      <button class="stage-btn active" data-stage="1" onclick="setStage(1)">L1 意群读熟</button>
+      <button class="stage-btn" data-stage="2" onclick="setStage(2)">L2 高分词拼写</button>
+      <button class="stage-btn" data-stage="3" onclick="setStage(3)">L3 中文盲背</button>
+    </div>
+    <div class="cat-row">
+      <div class="chips" id="subChips"></div>
+      <div class="mini-tools">
+        <button class="mini-btn active" id="chunkBtn" onclick="toggleChunks()">/ 意群</button>
+        <button class="mini-btn" id="speedBtn" onclick="toggleSpeed()">🔊 0.9x</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="contentArea"></div>
+
+  <div class="footer-note">
+    完整收录诗兄三三制全 29 套模板 + 石/王押题全套词库与会议纪要 · 进度自动保存在本机<br/>
+    愿小许一战成硕，背着浅蓝色晴空去开启研究生生活 ☁️ · <button onclick="resetProgress()">重置全部状态</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CARDS = [{"id": "t0-01", "tier": "t0", "cat": "大作文母骨架", "sub": "大作文通用底座", "title": "万能时代背景引出句", "pos": "开头段", "reuse": "★★★★★ 通吃正反对比 / 客观中立 / 图画图表", "en": "In an age of [时代背景], [相关话题] has attracted increasing attention from [关注主体] and sparked heated discussion.", "chunks": "In an age of [时代背景], / [相关话题] has attracted increasing attention / from [关注主体] / and sparked heated discussion.", "cn": "在[时代背景]的时代，[相关话题]越来越受到[关注主体]的关注，并引发了热烈讨论。", "logic": "【引出话题】在……时代 → 某话题吸引越来越多关注 → 并引发热烈讨论", "blanks": ["attracted", "increasing", "sparked", "discussion"], "tip": "[时代背景] 可直接到 Tab 4 抽用第 9 页全部 18 个现成搭配。"}, {"id": "t0-02", "tier": "t0", "cat": "大作文母骨架", "sub": "大作文通用底座", "title": "图画万能引出过渡句", "pos": "开头段", "reuse": "★★★★★ 通吃正面 / 负面 / 中立 / 图画图表", "en": "A vivid illustration of this issue is presented in the following picture: [具体描述图画].", "chunks": "A vivid illustration of this issue / is presented in the following picture: / [具体描述图画].", "cn": "下面这幅图对这一话题/问题进行了生动说明：[具体描述图画]。", "logic": "【过渡描图】这一话题的生动写照 → 呈现在下面这幅图中", "blanks": ["vivid", "illustration", "presented"], "tip": "注意 illustration 是双 l；双图对比把 picture 换成 two contrasting pictures。"}, {"id": "t0-03", "tier": "t0", "cat": "大作文母骨架", "sub": "大作文通用底座", "title": "个人选择放大到社会桥接句", "pos": "中间段", "reuse": "★★★★★ 通吃图画正面 / 负面", "en": "What may appear to be a minor personal choice can have broader implications for society as a whole.", "chunks": "What may appear to be a minor personal choice / can have broader implications / for society as a whole.", "cn": "看似微小的个人选择，可能会对整个社会产生更广泛的影响。", "logic": "【由小见大】看似微小的个人选择 → 能对整个社会产生更广泛的影响", "blanks": ["minor", "broader", "implications"], "tip": "implications（深远影响）是绝对的阅卷高分词！"}, {"id": "t0-04", "tier": "t0", "cat": "大作文母骨架", "sub": "大作文通用底座", "title": "个人 + 社会双层价值论证块", "pos": "中间段", "reuse": "★★★★★ 通吃正面图画 / 静态图表 / 图画图表 / 文字材料", "en": "At the individual level, it enables people to [个人积极影响]. At the societal level, it may contribute to [社会积极结果]. Taken together, these benefits demonstrate that the value of [核心品质] extends far beyond [表层价值].", "chunks": "At the individual level, / it enables people to [个人积极影响]. / At the societal level, / it may contribute to [社会积极结果]. / Taken together, / these benefits demonstrate / that the value of [核心品质] extends far beyond [表层价值].", "cn": "在个人层面，它使人们能够[个人积极影响]。在社会层面，它有助于[社会积极结果]。综合来看，这些好处表明其价值远超[表层价值]。", "logic": "【双层论证】个人层面使人能够…… → 社会层面有助于…… → 综合来看，价值远超表层意义", "blanks": ["individual", "societal", "contribute", "demonstrate", "beyond"], "tip": "最省脑子的万能论证结构！只要考正面价值，直接从个人拔高到社会。"}, {"id": "t0-05", "tier": "t0", "cat": "大作文母骨架", "sub": "大作文通用底座", "title": "表层 + 深层原因分析万能块", "pos": "中间段", "reuse": "★★★★★ 通吃动态图表 / 静态原因 / 文字原因", "en": "Several factors may account for this phenomenon: the most immediate explanation is that [直接原因]. At a deeper level, however, the phenomenon can be traced to [深层原因].", "chunks": "Several factors may account for this phenomenon: / the most immediate explanation is that [直接原因]. / At a deeper level, however, / the phenomenon can be traced to [深层原因].", "cn": "多种因素可以解释这一现象：最直接的原因是[直接原因]；然而从更深层来看，这一现象可以追溯到[深层原因]。", "logic": "【原因拆解】多种因素解释该现象 → 最直接解释是…… → 更深层可追溯到……", "blanks": ["account", "phenomenon", "immediate", "explanation", "traced"], "tip": "phenomenon 是英一大作文最高频易错词，在 L2 里务必拼熟！"}, {"id": "t0-06", "tier": "t0", "cat": "大作文母骨架", "sub": "大作文通用底座", "title": "利弊让步转折黄金骨架", "pos": "中间段", "reuse": "★★★★★ 通吃正反对比 / 客观中立（AI 科技必杀）", "en": "Admittedly, [事物/某选择] can bring considerable benefits by [好处一]. Nevertheless, these advantages should not obscure the risks associated with [核心问题].", "chunks": "Admittedly, / [事物/某选择] can bring considerable benefits / by [好处一]. / Nevertheless, / these advantages should not obscure the risks / associated with [核心问题].", "cn": "诚然，[事物/某选择]能带来显著好处。然而，这些优势不应掩盖与[核心问题]相伴随的风险。", "logic": "【让步转折】诚然带来显著好处 → 然而这些优势不应掩盖相伴的风险", "blanks": ["Admittedly", "considerable", "Nevertheless", "obscure", "associated"], "tip": "obscure（掩盖）是诗兄模板最吸睛的小众高分词！"}, {"id": "t0-07", "tier": "t0", "cat": "大作文母骨架", "sub": "大作文通用底座", "title": "三主体万能措施句", "pos": "结尾段", "reuse": "★★★★★ 通吃几乎全部大作文结尾", "en": "Individuals must [个人措施]; schools and families should [教育措施]; and governments need to [制度措施].", "chunks": "Individuals must [个人措施]; / schools and families should [教育措施]; / and governments need to [制度措施].", "cn": "个人必须[个人措施]；学校和家庭应当[教育措施]；政府则需要[制度措施]。", "logic": "【三层措施】个人必须……；学校与家庭应当……；政府需要……", "blanks": ["Individuals", "families", "governments"], "tip": "分号隔开三主体，节奏极佳；篇幅紧时可缩成两主体。"}, {"id": "t0-08", "tier": "t0", "cat": "大作文母骨架", "sub": "大作文通用底座", "title": "结尾展望通用收束句", "pos": "结尾段", "reuse": "★★★★★ 通吃动态/静态图表与图画图表", "en": "It is reasonable to expect that this positive trend will continue in the years ahead.", "chunks": "It is reasonable to expect / that this positive trend / will continue in the years ahead.", "cn": "可以合理预见的是，这一积极趋势将在未来几年继续保持。", "logic": "【正向展望】合理预见 → 这一积极趋势将在未来几年持续", "blanks": ["reasonable", "expect", "positive", "continue"], "tip": "稳妥简洁、零语法风险，图表结尾闭眼套。"}, {"id": "t0-09", "tier": "t0", "cat": "小作文母骨架", "sub": "小作文通用底座", "title": "正式书信万能开头（寒暄+身份+目的）", "pos": "开头段", "reuse": "★★★★★ 通吃邀请 / 咨询 / 申请 / 致陌生人", "en": "I hope this email finds you well. I am [身份], and I am writing to [写信目的].", "chunks": "I hope this email finds you well. / I am [身份], / and I am writing to [写信目的].", "cn": "希望您一切安好。我是[身份]，写信是为了[写信目的]。", "logic": "【正式开头】问候安好 → 表明身份 → 清晰点明写信目的", "blanks": ["finds", "writing"], "tip": "写给朋友熟人时，省去身份介绍，第一句换成 How have you been lately?"}, {"id": "t0-10", "tier": "t0", "cat": "小作文母骨架", "sub": "小作文通用底座", "title": "熟人书信万能开头（回应来信/好消息）", "pos": "开头段", "reuse": "★★★★★ 通吃介绍 / 建议 / 推荐 / 欢迎 / 祝贺", "en": "How have you been lately? I am delighted to hear that [对方的情况/兴趣], and I would like to [写信目的].", "chunks": "How have you been lately? / I am delighted to hear that [对方的情况/兴趣], / and I would like to [写信目的].", "cn": "最近怎么样？很高兴听说[对方的情况/兴趣]，我想[写信目的]。", "logic": "【熟人开头】近况问候 → 很高兴听说…… → 点明写信目的", "blanks": ["lately", "delighted"], "tip": "若是回复来信，也可直接写 Thank you for your email. I am delighted to..."}, {"id": "t0-11", "tier": "t0", "cat": "小作文母骨架", "sub": "小作文通用底座", "title": "小作文三要点丝滑衔接骨架", "pos": "中间段", "reuse": "★★★★★ 通吃全部 11 类书信中间段", "en": "First, [要点 1]. In addition, [要点 2]. More importantly, [要点 3], which will help [对方/受众] [具体收获].", "chunks": "First, [要点 1]. / In addition, [要点 2]. / More importantly, [要点 3], / which will help [对方/受众] [具体收获].", "cn": "首先，[要点 1]。此外，[要点 2]。更重要的是，[要点 3]，这将帮助[对方/受众][具体收获]。", "logic": "【三段要点】首先…… → 此外…… → 更重要的是……，从而帮助对方获得……", "blanks": ["addition", "importantly"], "tip": "小作文中间段约 60 词，用这组衔接词串联 2–3 个任务要点最清晰。"}, {"id": "t0-12", "tier": "t0", "cat": "小作文母骨架", "sub": "小作文通用底座", "title": "通知 / 告示通用万能开头句", "pos": "开头段", "reuse": "★★★★★ 通吃全部通知与告示（5 篇共用）", "en": "This [notice / announcement] is intended to [inform students of / provide details about / recruit volunteers for] [核心主题].", "chunks": "This [notice / announcement] is intended to / [核心目的动词短语] / [核心主题].", "cn": "本通知/告示旨在向大家说明/提供/招募关于[核心主题]的相关信息。", "logic": "【通知告示开头】本通知/告示旨在 → 告知/提供详情/招募某事项", "blanks": ["announcement", "intended", "provide"], "tip": "通知居中写 Notice，告示写 Announcement，失物招领写 FOUND。"}, {"id": "t0-13", "tier": "t0", "cat": "小作文母骨架", "sub": "小作文通用底座", "title": "通知 / 告示万能结尾联系句", "pos": "结尾段", "reuse": "★★★★★ 通吃全部通知 + 全部告示", "en": "For further information, please contact [相关部门/联系人]. We sincerely hope that [期待/欢迎/理解].", "chunks": "For further information, / please contact [相关部门/联系人]. / We sincerely hope that [期待/欢迎/理解].", "cn": "如需进一步信息，请联系[相关部门/联系人]。我们真诚希望[期待/欢迎/理解]。", "logic": "【通知告示结尾】如需更多信息请联系…… → 真诚希望……", "blanks": ["further", "contact", "sincerely"], "tip": "变更/维修类告示第二句用 We apologize for any inconvenience caused and sincerely appreciate your understanding and cooperation."}, {"id": "t0-14", "tier": "t0", "cat": "小作文母骨架", "sub": "小作文通用底座", "title": "书信万能礼貌收尾句", "pos": "结尾段", "reuse": "★★★★★ 通吃 8 类书信结尾段", "en": "Thank you for your time and assistance, and I look forward to hearing from you soon.", "chunks": "Thank you for your time and assistance, / and I look forward to / hearing from you soon.", "cn": "感谢您抽出时间并给予帮助，期待尽快收到您的回复。", "logic": "【万能结尾】感谢时间与帮助 → 期待尽快收到回复", "blanks": ["assistance", "forward", "hearing"], "tip": "look forward to 后一定接动名词 hearing！"}, {"id": "t1-b-pos1", "tier": "t1", "cat": "大作文核心", "sub": "图画·正面肯定", "title": "图画正面｜第一段（完整原版）", "pos": "开头段", "reuse": "★★★★★ 坚持 / 乐观 / 自信 / 自律 / 合作 / 责任感 / 传承", "en": "In modern society, few people are unaware of the importance of [某种正面品质/行为]. A vivid illustration of this issue is presented in the following picture: [具体描述图画：什么人+在哪里+处于什么状态+正在做什么+产生了什么结果]. The words beneath the picture read, \"XXX.\" Beneath its simple surface, the drawing serves as a powerful visual metaphor.", "chunks": "In modern society, / few people are unaware of the importance of [某种正面品质/行为]. / A vivid illustration of this issue is presented in the following picture: [具体描述图画]. / The words beneath the picture read, \"XXX.\" / Beneath its simple surface, / the drawing serves as a powerful visual metaphor.", "cn": "在现代社会，几乎没有人不了解[某种正面品质/行为]的重要性。下面这幅图对这一话题进行了生动说明：[描图]。图画下方的文字写着：“XXX”。在其简单的表象之下，这幅图构成了一个有力的视觉隐喻。", "logic": "【正面P1】无人不知重要性 → 下图生动说明 → 图下文字写着 → 简单表象下是有力的视觉隐喻", "blanks": ["unaware", "illustration", "beneath", "surface", "metaphor"], "tip": "若图画没有文字注释，直接略去 The words beneath... 那一句即可。"}, {"id": "t1-b-pos2", "tier": "t1", "cat": "大作文核心", "sub": "图画·正面肯定", "title": "图画正面｜第二段（完整原版）", "pos": "中间段", "reuse": "★★★★★ 所有正面图画核心论证", "en": "There is no doubt that the cartoon is intended to highlight the importance of [某种品质/行为] in modern society. What may appear to be a minor personal choice can have broader implications for society as a whole. At the individual level, it enables people to [个人层面的积极影响]. More broadly, it can contribute to [社会层面的积极结果]. Taken together, these benefits demonstrate that the value of [某种品质/行为] extends far beyond [表层价值].", "chunks": "There is no doubt that the cartoon is intended to highlight / the importance of [某种品质/行为] in modern society. / What may appear to be a minor personal choice / can have broader implications for society as a whole. / At the individual level, / it enables people to [个人积极影响]. / More broadly, / it can contribute to [社会积极结果]. / Taken together, these benefits demonstrate / that the value of [某种品质/行为] extends far beyond [表层价值].", "cn": "毫无疑问，这幅漫画旨在强调[某种品质/行为]在现代社会中的重要性。看似微小的个人选择，可能会对整个社会产生更广泛的影响。在个人层面，它使人们能够……；从更广泛的角度看，它可以促进……。综合来看，这些积极影响表明其价值远超[表层价值]。", "logic": "【正面P2】毫无疑问旨在强调 → 个人选择有广泛社会影响 → 个人层面 + 更广社会层面 → 综合价值远超表层", "blanks": ["highlight", "implications", "enables", "contribute", "demonstrate"], "tip": "背熟母骨架 t0-03 & t0-04，这段就是无缝拼接！"}, {"id": "t1-b-pos3", "tier": "t1", "cat": "大作文核心", "sub": "图画·正面肯定", "title": "图画正面｜第三段（完整原版）", "pos": "结尾段", "reuse": "★★★★★ 所有正面图画结尾", "en": "In view of its lasting value, the next step is to turn appreciation into consistent practice. Individuals must [个人措施]; schools and families should [教育措施]; and governments need to [制度措施]. By cultivating this quality in everyday life, individuals can realise their potential and contribute to a more resilient society.", "chunks": "In view of its lasting value, / the next step is to turn appreciation into consistent practice. / Individuals must [个人措施]; / schools and families should [教育措施]; / and governments need to [制度措施]. / By cultivating this quality in everyday life, / individuals can realise their potential / and contribute to a more resilient society.", "cn": "鉴于其持久价值，下一步应当把认同转化为持续实践。个人必须……；学校和家庭应当……；政府则需要……。通过在日常生活中培养这种品质，个人能够发挥潜力，并为建设更具韧性的社会作出贡献。", "logic": "【正面P3】鉴于持久价值，把认同转为持续实践 → 三层措施 → 培养品质发挥潜力，共建韧性社会", "blanks": ["appreciation", "consistent", "cultivating", "potential", "resilient"], "tip": "resilient（有韧性的）非常亮眼，realise/realize 拼写皆可。"}, {"id": "t1-b-neg1", "tier": "t1", "cat": "大作文核心", "sub": "图画·负面批判", "title": "图画负面｜第一段（完整原版）", "pos": "开头段", "reuse": "★★★★★ 陪着不等于陪伴 / 手机沉迷 / 乱扔垃圾 / 缺公德", "en": "[某一负面社会问题] has become a matter of growing concern, one that demands sustained attention from [关注主体] alike. A vivid illustration of this issue is presented in the following picture: [具体描述图画]. The brief but suggestive title \"XXX\" captures the central message of the drawing and makes it all the more thought-provoking.", "chunks": "[某一负面社会问题] has become a matter of growing concern, / one that demands sustained attention from [关注主体] alike. / A vivid illustration of this issue is presented in the following picture: [具体描述图画]. / The brief but suggestive title \"XXX\" captures the central message of the drawing / and makes it all the more thought-provoking.", "cn": "[负面社会问题]已成为日益受关注的问题，需要[关注主体]共同持续关注。下面这幅图对此作了生动说明：[描图]。“XXX”这一简短却极具暗示性的标题概括了核心寓意，使整幅图更加发人深省。", "logic": "【负面P1】问题日益受关注、需持续关注 → 下图生动展示 → 简短暗示性标题点出寓意、更发人深省", "blanks": ["concern", "sustained", "suggestive", "captures", "thought-provoking"], "tip": "注意 one that demands... 是高分同位语从句结构！"}, {"id": "t1-b-neg2", "tier": "t1", "cat": "大作文核心", "sub": "图画·负面批判", "title": "图画负面｜第二段（完整原版）", "pos": "中间段", "reuse": "★★★★★ 所有负面批判图画论证", "en": "There is no doubt that the cartoon is intended to reveal the potential dangers of [负面行为/问题]. What may appear to be a minor personal choice can have broader implications for society as a whole. The most immediate consequence is [直接后果]. More troublingly, it may gradually undermine [更深层影响]. For this reason, its wider consequences should not be underestimated.", "chunks": "There is no doubt that the cartoon is intended to reveal / the potential dangers of [负面行为/问题]. / What may appear to be a minor personal choice / can have broader implications for society as a whole. / The most immediate consequence is [直接后果]. / More troublingly, it may gradually undermine [更深层影响]. / For this reason, its wider consequences should not be underestimated.", "cn": "毫无疑问，这幅漫画旨在揭示[负面行为/问题]可能带来的危害。看似微小的个人行为，可能会对整个社会产生更广泛的影响。最直接的后果是……；更令人担忧的是，它可能逐渐损害……。因此，其更广泛的后果不应被低估。", "logic": "【负面P2】旨在揭示潜在危害 → 个人选择有广泛社会影响 → 最直接后果 + 更令人担忧逐渐损害 → 广泛后果不容低估", "blanks": ["reveal", "consequence", "troublingly", "undermine", "underestimated"], "tip": "undermine（逐渐削弱）+ underestimated（被低估）双词齐出，非常地道。"}, {"id": "t1-b-neg3", "tier": "t1", "cat": "大作文核心", "sub": "图画·负面批判", "title": "图画负面｜第三段（完整原版含备选句）", "pos": "结尾段", "reuse": "★★★★★ 所有负面批判图画结尾", "en": "In light of the causes and consequences discussed above, a coordinated response is clearly required. (备选：To address the issue effectively, action is required at more than one level.) Individuals should [个人措施], while public authorities should [公共部门措施]. With coordinated action and sustained commitment, the problem can be brought under control before its consequences become irreversible.", "chunks": "In light of the causes and consequences discussed above, / a coordinated response is clearly required. / (To address the issue effectively, action is required at more than one level.) / Individuals should [个人措施], while public authorities should [公共部门措施]. / With coordinated action and sustained commitment, / the problem can be brought under control / before its consequences become irreversible.", "cn": "鉴于上述原因与后果，显然需要采取协调一致的应对措施。（备选：为了有效解决这一问题，需要在多个层面采取行动。）个人应当……，公共部门则应……。通过协调行动和持续投入，这一问题能在后果变得不可逆转前得到控制。", "logic": "【负面P3】鉴于上述因果需协同应对（或需多层面行动） → 个人与公共部门分别行动 → 在后果不可逆转前控制问题", "blanks": ["coordinated", "effectively", "authorities", "commitment", "irreversible"], "tip": "括号内是原讲义提供的替换句，两句挑一句顺手的写即可！"}, {"id": "t1-b-cmp1", "tier": "t1", "cat": "大作文核心", "sub": "图画·正反对比", "title": "正反对比｜第一段（完整原版）", "pos": "开头段", "reuse": "★★★★ 双图对比 / 热门与热爱 / 两种不同态度选择", "en": "In an age of [时代背景], [相关话题] has attracted increasing attention from [关注主体] and sparked heated discussion. This issue is vividly illustrated by the two contrasting pictures presented below: in the picture on the left, [人物A+动作/对话]; meanwhile, in the picture on the right, [人物B+动作/对话]. The words beneath the pictures read, \"[图中标题].\" Taken together, the two pictures reveal two sharply contrasting responses to the same situation.", "chunks": "In an age of [时代背景], [相关话题] has attracted increasing attention from [关注主体] and sparked heated discussion. / This issue is vividly illustrated by the two contrasting pictures presented below: / in the picture on the left, [左图]; / meanwhile, in the picture on the right, [右图]. / The words beneath the pictures read, \"[图中标题].\" / Taken together, the two pictures reveal two sharply contrasting responses to the same situation.", "cn": "在[时代背景]的时代，[相关话题]越来越受到关注并引发热议。下面两幅对比图生动展现了这一问题：左图中……；与此同时，右图中……。图下文字写着：“[图中标题]”。综合来看，两幅图揭示了人们面对同一情境时截然不同的反应。", "logic": "【对比P1】时代背景引热议 → 两幅对比图（左图 + 右图） → 图下文字 → 揭示面对同一情境的截然不同反应", "blanks": ["contrasting", "meanwhile", "sharply", "responses"], "tip": "首句完全复用母骨架 t0-01！"}, {"id": "t1-b-cmp2", "tier": "t1", "cat": "大作文核心", "sub": "图画·正反对比", "title": "正反对比｜第二段（完整原版）", "pos": "中间段", "reuse": "★★★★ 正反对比核心让步论证", "en": "Clearly, the contrast is intended to highlight the importance of [正面品质/正确态度] in [相关领域/日常生活]. Admittedly, [负面态度/错误选择] may seem reasonable in some circumstances, especially when [让步原因]. Nevertheless, such considerations should not obscure the lasting value of [正面品质/正确态度], which can help people [积极结果一] and [积极结果二]. Seen in this light, [正面品质/正确态度] should be regarded as an essential foundation for [个人成长/长远成功].", "chunks": "Clearly, the contrast is intended to highlight / the importance of [正面品质] in [相关领域]. / Admittedly, [错误选择] may seem reasonable in some circumstances, / especially when [让步原因]. / Nevertheless, such considerations should not obscure / the lasting value of [正面品质], / which can help people [积极结果一] and [积极结果二]. / Seen in this light, / [正面品质] should be regarded as an essential foundation for [长远成功].", "cn": "显然，这种对比旨在强调[正面品质]的重要性。诚然，在某些情况下[错误选择]似乎合理，尤其在[让步原因]时。然而，这些考虑不应掩盖[正面品质]的持久价值，它能帮助人们……并……。从这一角度来看，它应被视为[长远成功]的重要基础。", "logic": "【对比P2】对比强调正面品质 → 诚然反方在特定情形看似合理 → 不应掩盖正面持久价值 → 视为长远成功基石", "blanks": ["circumstances", "considerations", "obscure", "essential", "foundation"], "tip": "Seen in this light 是阅卷老师极爱的衔接短语。"}, {"id": "t1-b-cmp3", "tier": "t1", "cat": "大作文核心", "sub": "图画·正反对比", "title": "正反对比｜第三段（完整原版）", "pos": "结尾段", "reuse": "★★★★ 正反对比结尾", "en": "The contrast suggests that the priority should be to encourage the approach more likely to produce constructive outcomes. Individuals should [个人措施]; schools and families should [教育引导措施]; and society should [社会支持措施]. Provided that these efforts are translated into sustained action, meaningful progress can be achieved in the long run.", "chunks": "The contrast suggests that the priority should be / to encourage the approach more likely to produce constructive outcomes. / Individuals should [个人措施]; schools and families should [教育引导]; and society should [社会支持]. / Provided that these efforts are translated into sustained action, / meaningful progress can be achieved in the long run.", "cn": "这种对比表明，应优先鼓励更有可能带来积极结果的做法。个人/学校和家庭/社会各尽其责。只要这些努力能够转化为持续的行动，从长远来看就能够取得实质性的进步。", "logic": "【对比P3】优先鼓励更具建设性的做法 → 三主体措施 → 只要转化为持续行动，长远必有实质进步", "blanks": ["priority", "constructive", "outcomes", "Provided", "translated"], "tip": "Provided that 引导条件从句，高级感拉满！"}, {"id": "t1-b-neu1", "tier": "t1", "cat": "大作文核心", "sub": "图画·客观中立", "title": "客观中立｜第一段（完整原版）", "pos": "开头段", "reuse": "★★★★★ AI 工具 / 互联网 / 手机 / 社交媒体双刃剑", "en": "In an age of [时代背景], [相关话题] has attracted increasing attention from [关注主体] and sparked heated discussion. A vivid illustration of this issue is presented in the following picture: [具体描述图画]. The words beneath the picture read, \"XXX.\" Far from being an isolated incident, the scene reflects a broader social trend concerning [带来的社会变化].", "chunks": "In an age of [时代背景], [相关话题] has attracted increasing attention from [关注主体] and sparked heated discussion. / A vivid illustration of this issue is presented in the following picture: [描图]. / The words beneath the picture read, \"XXX.\" / Far from being an isolated incident, / the scene reflects a broader social trend concerning [社会变化].", "cn": "在[时代背景]的时代，[相关话题]引发广泛关注与热议。下图对此作了生动说明：[描图]。图下文字写着：“XXX”。这一场景绝非孤立事件，而是反映了关于[社会变化]的更广泛社会趋势。", "logic": "【中立P1】时代热议 + 描图 + 图下文字 → 绝非孤立事件，反映更广泛社会趋势", "blanks": ["isolated", "incident", "reflects", "concerning"], "tip": "前两句全复用母骨架，重点记住末句 Far from being an isolated incident..."}, {"id": "t1-b-neu2", "tier": "t1", "cat": "大作文核心", "sub": "图画·客观中立", "title": "客观中立｜第二段（完整原版）", "pos": "中间段", "reuse": "★★★★★ AI 双刃剑 / 科技利弊分析必背", "en": "Admittedly, [事物] can bring considerable benefits by [好处一] and [好处二]. Nevertheless, these advantages should not obscure the risks associated with [问题]. Without appropriate limits or safeguards, it may [负面影响一] and even [负面影响二]. A balanced assessment must therefore take account of both its potential and its limitations.", "chunks": "Admittedly, [事物] can bring considerable benefits by [好处一] and [好处二]. / Nevertheless, these advantages should not obscure the risks associated with [问题]. / Without appropriate limits or safeguards, / it may [负面影响一] and even [负面影响二]. / A balanced assessment must therefore take account of / both its potential and its limitations.", "cn": "诚然，[事物]能够通过[好处一]和[好处二]带来显著好处。然而，这些优势不应掩盖[问题]伴随的风险。若无适当限制或保障措施，它可能导致[负面影响一]甚至[负面影响二]。因此，平衡的判断必须同时考虑其潜力与局限。", "logic": "【中立P2】诚然有两大好处 → 不应掩盖风险 → 无保障会导致两大负面影响 → 平衡判断须兼顾潜力与局限", "blanks": ["appropriate", "safeguards", "assessment", "limitations"], "tip": "take account of（考虑到）+ safeguards（保障措施），科技题满分搭档。"}, {"id": "t1-b-neu3", "tier": "t1", "cat": "大作文核心", "sub": "图画·客观中立", "title": "客观中立｜第三段（完整原版）", "pos": "结尾段", "reuse": "★★★★★ 科技 / 双刃剑收尾金句", "en": "On balance, the discussion above suggests that the appropriate response is neither blind acceptance nor outright rejection, but careful management. Individuals must [个人措施]; schools and families should [教育措施]; and governments need to [制度措施]. With appropriate safeguards and responsible use, its potential can be realised without allowing the associated risks to spiral out of control.", "chunks": "On balance, the discussion above suggests that / the appropriate response is neither blind acceptance nor outright rejection, / but careful management. / Individuals must [个人措施]; schools and families should [教育措施]; and governments need to [制度措施]. / With appropriate safeguards and responsible use, / its potential can be realised / without allowing the associated risks to spiral out of control.", "cn": "综合来看，合适的应对方式既不是盲目接受，也不是彻底拒绝，而是审慎管理。个人/教育/政府各尽其责。通过适当保障与负责任使用，能发挥其潜力同时避免风险失控。", "logic": "【中立P3】既不盲目接受也不彻底拒绝，而要审慎管理 → 三主体措施 → 发挥潜力且防止风险失控", "blanks": ["acceptance", "outright", "rejection", "responsible", "spiral"], "tip": "spiral out of control（失控）极其传神！"}, {"id": "t1-b-dyn1", "tier": "t1", "cat": "大作文核心", "sub": "图表（动态·静态）", "title": "动态图表｜第一段（折线/年份柱图完整版）", "pos": "开头段", "reuse": "★★★★★ 燃油车与新能源车销量等年份变化题", "en": "The chart shows changes in [图表对象] from [时间 1] to [时间 2]. Overall, [对象 A] [整体变化趋势], while [对象 B] [整体变化趋势]. More specifically, [对象 A] rose/fell from [数据 A1] in [时间 1] to [数据 A2] in [时间 2], whereas [对象 B] increased/decreased from [数据 B1] to [数据 B2] over the same period.", "chunks": "The chart shows changes in [图表对象] from [时间 1] to [时间 2]. / Overall, [对象 A] [整体趋势], while [对象 B] [整体趋势]. / More specifically, [对象 A] rose/fell from [A1] in [时间 1] to [A2] in [时间 2], / whereas [对象 B] increased/decreased from [B1] to [B2] over the same period.", "cn": "该图表展示了[图表对象]从[时间 1]到[时间 2]的变化。总体来看，A呈……而B呈……。具体来看，A从……变化至……，而同期B从……变化至……。", "logic": "【动态P1】点明对象与时间 → 总体趋势对比（while） → 具体起终点数据对比（whereas）", "blanks": ["Overall", "specifically", "whereas", "period"], "tip": "动态变化高频动词：increased steadily / surged / fluctuated around / surpassed。"}, {"id": "t1-b-dyn2", "tier": "t1", "cat": "大作文核心", "sub": "图表（动态·静态）", "title": "动态图表｜第二段 & 第三段（完整原版）", "pos": "中间+结尾", "reuse": "★★★★★ 动态图表原因分析与预测收尾", "en": "The changes shown in the chart reflect a broader trend toward [社会趋势/生活方式变化]. Several factors may account for this phenomenon: the most immediate explanation is that [直接原因]. At a deeper level, however, the phenomenon can be traced to [深层原因]. Therefore, this trend results from the interaction of economic, technological, cultural and social factors. | In fact, the pattern shown in the chart is a reflection of wider social development. It is reasonable to expect that this positive trend will continue in the years ahead. [主体一] should [行动一], while [主体二] should [行动二] and, where necessary, [主体三] should [行动三].", "chunks": "The changes shown in the chart reflect a broader trend toward [社会趋势]. / Several factors may account for this phenomenon: the most immediate explanation is that [直接原因]. / At a deeper level, however, the phenomenon can be traced to [深层原因]. / Therefore, this trend results from the interaction of economic, technological, cultural and social factors. / [结尾] In fact, the pattern shown in the chart is a reflection of wider social development. / It is reasonable to expect that this positive trend will continue in the years ahead. / [主体一] should [行动一], while [主体二] should [行动二] and, where necessary, [主体三] should [行动三].", "cn": "【二段】图表变化反映出更广泛的社会趋势。多种因素可解释：最直接原因是……，更深层可追溯到……，因此是经济、科技、文化与社会因素相互作用的结果。【三段】事实上这是更广泛社会发展的缩影，合理预见这一积极趋势将持续，三主体应协同行动。", "logic": "【动态P2+P3】反映社会趋势 → 直接+深层原因 → 四因素相互作用；结尾：社会发展缩影 + 预见持续 + 三主体措施", "blanks": ["interaction", "technological", "reflection", "necessary"], "tip": "and, where necessary, [主体三] should... 这个插入语特别稳健自然。"}, {"id": "t1-b-sta1", "tier": "t1", "cat": "大作文核心", "sub": "图表（动态·静态）", "title": "静态图表｜第一段（饼图/调查占比完整版）", "pos": "开头段", "reuse": "★★★★★ 在职学习目的 / 外卖频次 / 占比调查", "en": "The chart presents the results of a survey on [调查主题]. [主要项目 A] emerged as the primary [类别名称], accounting for [比例 A], followed by [主要项目 B] in second place at [比例 B]. By contrast, [较低项目] represented a smaller share of [比例 C], while the remaining category accounted for only [比例 D].", "chunks": "The chart presents the results of a survey on [调查主题]. / [项目 A] emerged as the primary [类别], accounting for [比例 A], / followed by [项目 B] in second place at [比例 B]. / By contrast, [较低项目] represented a smaller share of [比例 C], / while the remaining category accounted for only [比例 D].", "cn": "该图表展示了一项关于[调查主题]的调查结果。A成为最主要类别，占……；其次是B占……。相比之下，较低项目占比较小，而最后一项仅占……。", "logic": "【静态P1】调查主题 → 第一大项（emerged as / accounting for）+ 第二项（followed by） → 对比低占比与剩余项", "blanks": ["survey", "emerged", "primary", "accounting", "remaining"], "tip": "静态图切忌用“上升/下降”，核心写最大项、第二项和低占比对比！"}, {"id": "t1-b-sta2", "tier": "t1", "cat": "大作文核心", "sub": "图表（动态·静态）", "title": "静态图表｜第二段（影响版 + 原因版双全）& 第三段", "pos": "中间+结尾", "reuse": "★★★★★ 完整保留讲义双版第二段，一字不砍", "en": "[影响版二段] The pattern shown in the chart reveals [群体]'s [主要选择] regarding [领域]. The significance of this phenomenon extends beyond its immediate effects on individuals. At the individual level, it can help people to [个人影响]. At the societal level, it may contribute to [社会结果]. | [原因版二段] The changes shown in the chart reflect a broader trend toward [社会趋势]. (备选：The pattern shown in the chart is by no means accidental.) Although [次要原因] plays a role, the more fundamental cause lies in [核心原因]. Meanwhile, the development of [社会/科技背景] has further strengthened this tendency. | [结尾段] Taken as a whole, the chart offers a revealing snapshot of people's attitudes toward [具体话题]. It is reasonable to expect that [相关事物] will receive greater attention in the years ahead. [主体一] should [行动一], while [主体二] should [行动二] and, where necessary, [主体三] should [行动三].", "chunks": "[影响版] The pattern shown in the chart reveals [群体]'s [选择] regarding [领域]. / The significance extends beyond its immediate effects on individuals. / At the individual level... At the societal level... / [原因版] The pattern shown in the chart is by no means accidental. / Although [次要原因] plays a role, the more fundamental cause lies in [核心原因]. / Meanwhile, the development of [背景] has further strengthened this tendency. / [结尾] Taken as a whole, the chart offers a revealing snapshot of people's attitudes toward [话题]. / It is reasonable to expect that [事物] will receive greater attention in the years ahead.", "cn": "【影响版】揭示群体选择，意义超个人，分个人与社会两层。【原因版】这一现象绝非偶然，虽有次要原因，但更根本原因在于……，同时……的发展进一步强化了这一趋势。【结尾】综合来看该图是态度的清晰缩影，合理预见将受更多重视，各主体协同行动。", "logic": "【静态P2双版+P3】影响版（个人+社会）或 原因版（绝非偶然→次要让步→根本原因→背景强化）；结尾：清晰缩影 + 更受重视 + 措施", "blanks": ["accidental", "fundamental", "strengthened", "tendency", "snapshot"], "tip": "by no means accidental（绝非偶然）+ revealing snapshot（清晰缩影）超加分！"}, {"id": "t1-b-mix1", "tier": "t1", "cat": "大作文核心", "sub": "图画图表混合", "title": "图画图表混合｜完整三段原版", "pos": "完整三段", "reuse": "★★★★★ 英一新题型重头戏！无障碍通道 / 急救普及", "en": "[第一段] In an age of [时代背景], [公共话题] has attracted increasing attention from [关注主体] and sparked heated discussion. A vivid illustration of this issue is presented in the following picture: [图画具体描述]. Meanwhile, the chart shows that [动态图表核心变化]. | [第二段] There is no doubt that the picture and chart are intended to highlight the importance of [核心主题] in [具体领域]. The significance of this phenomenon extends beyond its immediate effects on individuals. At the individual level, it can help people to [个人价值]. At the societal level, it may contribute to [社会价值]. Taken together, these benefits demonstrate that the value of [事物] extends far beyond [表层价值]. | [第三段] In view of its lasting value, the next step is to turn appreciation into consistent practice. [主体一] should [行动一], while [主体二] should [行动二]. It is reasonable to expect that this positive trend will continue in the years ahead.", "chunks": "[P1] In an age of [时代背景], [话题] has attracted increasing attention and sparked heated discussion. / A vivid illustration is presented in the following picture: [描图]. Meanwhile, the chart shows that [数据变化]. / [P2] There is no doubt that the picture and chart are intended to highlight the importance of [核心主题]. / The significance extends beyond its immediate effects on individuals. At the individual level... At the societal level... Taken together, these benefits demonstrate that the value extends far beyond [表层价值]. / [P3] In view of its lasting value, the next step is to turn appreciation into consistent practice. [主体一] should..., while [主体二] should... It is reasonable to expect that this positive trend will continue in the years ahead.", "cn": "【一段】时代背景引热议 + 描图 + 与此同时图表显示变化。【二段】图画与图表共同强调核心主题重要性，意义超个人，分个人与社会两层论证。【三段】鉴于持久价值转为持续实践，双主体行动，预见积极趋势延续。", "logic": "【混合全篇】P1 时代热议+描图+Meanwhile图表 → P2 共同强调+个人社会双层价值 → P3 认同转实践+双主体+预见持续", "blanks": ["illustration", "Meanwhile", "significance", "appreciation", "consistent"], "tip": "你会发现这篇 95% 全都是母骨架拼装！图画和图表描述前后位置可互换。"}, {"id": "t1-s-intro", "tier": "t1", "cat": "小作文核心", "sub": "高频书信（必背）", "title": "① 介绍类书信（完整三段原版）", "pos": "完整三段", "reuse": "★★★★★ 英一押题王！（古建筑/京剧/中医/茶/孔子/朋辈项目）", "en": "Dear [姓名/称谓+姓氏], | Thank you for your email. I am delighted to [回应对方来信/表达积极态度], and I would be happy to tell you more about [介绍主题]. | [在具体场景/项目中], I plan to introduce several aspects of [介绍对象]. First, [介绍内容 1+细节]. Second, [介绍内容 2+细节]. Finally, I would also like to introduce/share [介绍内容 3], which will help [对方/受众] gain a better understanding of [主题/意义]. | Thank you again for [对方的邀请/帮助/来信]. I hope the information above will give you a clearer idea of [介绍主题]. I also look forward to [后续交流/参加活动]. | Yours sincerely, Li Ming", "chunks": "Thank you for your email. / I am delighted to [回应态度], and I would be happy to tell you more about [主题]. / [场景中], I plan to introduce several aspects of [对象]. / First, [内容 1]. Second, [内容 2]. / Finally, I would also like to share [内容 3], / which will help [受众] gain a better understanding of [意义]. / Thank you again for [来信]. I hope the information above will give you a clearer idea of [主题]. / I also look forward to [后续交流].", "cn": "感谢来信，很高兴回应并乐意为您进一步介绍[主题]。我计划介绍几个方面：首先……；其次……；最后还想分享……，帮助受众更好了解其意义。再次感谢，希望以上信息给您更清晰的了解，期待后续交流。", "logic": "【介绍信全篇】P1 谢来信+乐意介绍 → P2 计划介绍几方面（First/Second/Finally+帮助理解） → P3 再次感谢+希望清晰+期待后续", "blanks": ["delighted", "aspects", "understanding", "clearer"], "tip": "若兼带“邀请”（如介绍古建筑并邀请参观），第三段直接加 I sincerely invite you to visit it with me!"}, {"id": "t1-s-adv", "tier": "t1", "cat": "小作文核心", "sub": "高频书信（必背）", "title": "② 建议类书信（完整三段原版）", "pos": "完整三段", "reuse": "★★★★★ 演讲选题 / 武术 / 考试失利建议与鼓励 / 校园生活", "en": "Dear [姓名], | How have you been lately? I am glad to hear that [对方情况/计划]. I would like to share a few suggestions with you. | Here are a few suggestions that may be helpful to you. First, I suggest [建议 1], which will help you [作用/好处]. You should also [建议 2], so that you can [作用/好处]. In addition, [建议 3] will help you [作用/好处]. | I hope these suggestions will be helpful to you. I wish you [祝愿], and look forward to hearing your good news. | Best wishes, Li Ming", "chunks": "How have you been lately? / I am glad to hear that [对方计划]. I would like to share a few suggestions with you. / Here are a few suggestions that may be helpful to you. / First, I suggest [建议 1], which will help you [好处]. / You should also [建议 2], so that you can [好处]. / In addition, [建议 3] will help you [好处]. / I hope these suggestions will be helpful to you. / I wish you [祝愿], and look forward to hearing your good news.", "cn": "最近怎么样？很高兴听说[计划]，我想分享几点建议。下面这些建议或许有帮助：首先建议……这能帮你……；其次还应……从而……；此外……也有助于……。希望有帮助，祝你……，期待好消息。", "logic": "【建议信全篇】P1 近况+乐于分享建议 → P2 三条建议配三种好处句式（which will help / so that / In addition） → P3 希望有用+祝愿+期待好消息", "blanks": ["lately", "suggestions", "helpful", "addition"], "tip": "对方考试失利时，将 I am glad to hear 换成 I am deeply sorry to hear that..."}, {"id": "t1-s-inv", "tier": "t1", "cat": "小作文核心", "sub": "高频书信（必背）", "title": "③ 邀请类书信（完整三段原版）", "pos": "完整三段", "reuse": "★★★★★ 端午节庆祝 / 讲座 / 文化交流活动", "en": "Dear [姓名/称谓+姓氏], | I hope this email finds you well. I am [身份], and I am writing to formally invite you to [参加/出席某活动]. | I would like to provide you with some details about the event. [活动] will be held [时间] at/in [地点]. Participants will have the opportunity to [活动内容 1] and [活动内容 2]. Given your [经验/专业背景], we believe your [guidance / participation / presence] would be extremely valuable and would help [参与者] [具体收获]. | We would be greatly honored by your participation. Please let me know if you need any further information, and I look forward to your reply. | Yours sincerely, Li Ming", "chunks": "I hope this email finds you well. I am [身份], and I am writing to formally invite you to [活动]. / I would like to provide you with some details about the event. / [活动] will be held [时间] at/in [地点]. / Participants will have the opportunity to [内容 1] and [内容 2]. / Given your [背景], we believe your participation would be extremely valuable and would help [参与者] [收获]. / We would be greatly honored by your participation. / Please let me know if you need any further information, and I look forward to your reply.", "cn": "愿一切安好。我是[身份]，写信正式邀请您参加[活动]。下面介绍具体安排：活动将于[时间]在[地点]举行，参与者将有机会……。鉴于您的背景，您的参与将十分宝贵并帮助大家收获……。如蒙出席深感荣幸，如需更多信息请告知，期待回复。", "logic": "【邀请信全篇】P1 问候+身份+正式邀请 → P2 介绍详情（时间地点+内容+Given your背景强调价值） → P3 深感荣幸+如需更多信息+期待回复", "blanks": ["formally", "Participants", "opportunity", "extremely", "honored"], "tip": "Given your...（鉴于您的……）是邀请教授/嘉宾的高级礼貌表达！"}, {"id": "t1-s-rec", "tier": "t1", "cat": "小作文核心", "sub": "高频书信（必背）", "title": "④ 推荐类书信（完整三段原版）", "pos": "完整三段", "reuse": "★★★★ 推荐 AI 学习工具 / 书 / 景点", "en": "Dear [姓名/称谓+姓氏], | How have you been lately? Since you asked me to recommend [推荐类别], I would like to recommend [推荐对象] to you. | There are several reasons why I think you would enjoy it. First, [推荐理由 1/基本介绍]. In addition, [推荐理由 2/特点]. More importantly, [推荐理由 3/意义/启示]. I believe you can [获得的收获/感受]. | I strongly recommend [推荐对象] and hope you will enjoy it. I look forward to hearing what you think of it. | Best wishes, Li Ming", "chunks": "How have you been lately? / Since you asked me to recommend [类别], I would like to recommend [对象] to you. / There are several reasons why I think you would enjoy it. / First, [理由 1]. In addition, [理由 2]. More importantly, [理由 3]. / I believe you can [收获]. / I strongly recommend [对象] and hope you will enjoy it. / I look forward to hearing what you think of it.", "cn": "最近怎么样？既然你让我推荐[类别]，我想推荐[对象]。我认为你会喜欢它有几个原因：首先……；此外……；更重要的是……。我相信你能从中收获……。强烈推荐，希望你会喜欢，期待听听你的看法。", "logic": "【推荐信全篇】P1 问候+引出推荐对象 → P2 喜欢它的几个理由（First/In addition/More importantly+收获） → P3 强烈推荐+期待反馈", "blanks": ["recommend", "several", "importantly", "strongly"], "tip": "切记 recommend 是单 c 双 m！"}, {"id": "t1-s-thx", "tier": "t1", "cat": "小作文核心", "sub": "高频书信（必背）", "title": "⑤ 感谢类书信（完整三段原版）", "pos": "完整三段", "reuse": "★★★★ 海外学习感谢兼邀请 / 职业探索项目反馈", "en": "Dear [姓名/称谓+姓氏], | Thank you so much for [对方给予的帮助/支持/照顾]. I am writing to express my sincere gratitude for everything you have done for [me / us]. | Your assistance has been particularly valuable to [me / us] in several ways. The [materials / information / help] you provided helped [me / us] [具体帮助 1] and gave [me / us] [具体收获 1]. Your [professional advice / guidance / support] also helped [me / us] [具体帮助 2]. In addition, your timely support made it possible for [me / us] to [具体结果/完成某事]. | Thank you again for your kind help and support. I truly appreciate everything you have done for [me / us], and I hope we can keep in touch in the future. | Best wishes, Li Ming", "chunks": "Thank you so much for [帮助]. I am writing to express my sincere gratitude for everything you have done for me. / Your assistance has been particularly valuable in several ways. / The help you provided helped me [帮助 1] and gave me [收获 1]. / Your guidance also helped me [帮助 2]. / In addition, your timely support made it possible for me to [完成某事]. / Thank you again for your kind help and support. / I truly appreciate everything you have done, and I hope we can keep in touch in the future.", "cn": "非常感谢您[帮助]，我写信对您所做的一切表达诚挚感谢。您的帮助在多方面极其宝贵：您提供的资料/帮助让我……；您的专业指导还帮我……；此外及时的支持使我能够……。再次感谢，真挚感激一切，希望今后保持联系。", "logic": "【感谢信全篇】P1 直接致谢+诚挚感激 → P2 帮助极其宝贵（资料/指导/及时支持三层具体化） → P3 再次感激+保持联系", "blanks": ["gratitude", "assistance", "particularly", "guidance", "appreciate"], "tip": "made it possible for me to do（it作形式宾语）是极稳妥的高分句型！"}, {"id": "t1-s-apo", "tier": "t1", "cat": "小作文核心", "sub": "高频书信（必背）", "title": "⑥ 道歉类书信（完整三段原版）", "pos": "完整三段", "reuse": "★★★★ 无法接机道歉与替代安排 / 爽约推辞", "en": "Dear [姓名/称谓+姓氏], | Thank you very much for [对方之前给予的机会/帮助]. However, I am sorry to inform you that [需要道歉的决定/事情]. | Let me explain what happened and how I plan to make up for it. [事情发生的原因 1]. I have gradually realized that [原因 2/实际情况]. Therefore, after careful consideration, I believe that [自己的决定/解决方式] is the most suitable choice at this stage. To make up for any inconvenience this may cause, I will [补救措施 1] and make sure that [补救措施 2]. | Please accept my sincere apologies once again for any inconvenience this may cause. I sincerely hope you can understand my situation. | Yours sincerely, Li Ming", "chunks": "Thank you very much for [机会]. However, I am sorry to inform you that [道歉之事]. / Let me explain what happened and how I plan to make up for it. / [原因 1]. I have gradually realized that [原因 2]. / Therefore, after careful consideration, I believe that [决定] is the most suitable choice at this stage. / To make up for any inconvenience this may cause, I will [补救 1] and make sure that [补救 2]. / Please accept my sincere apologies once again for any inconvenience this may cause. / I sincerely hope you can understand my situation.", "cn": "非常感谢您之前的机会/帮助。不过很抱歉告知您[道歉之事]。让我解释经过及如何补救：[原因1]，我也逐渐意识到[原因2]，经慎重考虑这是目前最合适选择。为弥补不便，我将[补救1]并确保[补救2]。再次深表歉意，真诚希望谅解。", "logic": "【道歉信全篇】P1 感谢+转折抱歉告知 → P2 解释缘由+慎重决定+具体补救措施 → P3 再次致以诚挚歉意+盼理解", "blanks": ["inform", "gradually", "consideration", "inconvenience", "apologies"], "tip": "make up for（弥补）+ apologies（常用复数）考场必用！"}, {"id": "t1-s-app", "tier": "t1", "cat": "小作文核心", "sub": "高频书信（必背）", "title": "⑦ 申请类书信（石雷鹏押题志愿者完整版）", "pos": "完整三段", "reuse": "★★★★ 申请文化交流志愿者（英一押题重点！）", "en": "Dear Sir/Madam, | As a senior student at [学校] who is quite interested in [相关领域], I am writing for the purpose of applying for the [岗位名称] at your [机构/中心]. | I am convinced that I am qualified for this position for two reasons. To begin with, during my college years, I have devoted nearly all my time and energy to my major, [专业名称]. It was my hard work that enabled me to accumulate adequate professional knowledge and skills. In addition, compared with others, I possess richer experience in [相关能力], since I have served as a volunteer for several [相关活动]. | If I am lucky enough to be a [岗位] for your [机构], I will do my utmost to fulfill my duties. | Yours sincerely, Li Ming", "chunks": "As a senior student who is quite interested in [领域], / I am writing for the purpose of applying for the [岗位] at your [机构]. / I am convinced that I am qualified for this position for two reasons. / To begin with, I have devoted nearly all my time and energy to my major. / It was my hard work that enabled me to accumulate adequate professional knowledge and skills. / In addition, compared with others, I possess richer experience in [能力], / since I have served as a volunteer for several [活动]. / If I am lucky enough to be a [岗位], I will do my utmost to fulfill my duties.", "cn": "作为对[领域]极感兴趣的大四学生，写信申请贵机构的[岗位]。我坚信能胜任有两点原因：首先大学期间全力投入专业，积累了足够专业知识和技能；此外相比他人我拥有更丰富沟通/实践经验，曾多次担任志愿者。若有幸入选，必竭尽全力履职。", "logic": "【申请信全篇】P1 身份+兴趣+申请岗位 → P2 坚信胜任两理由（专业知识积累 + 丰富志愿者经验） → P3 有幸入选必竭尽全力履职", "blanks": ["convinced", "qualified", "accumulate", "adequate", "fulfill"], "tip": "do my utmost to fulfill my duties（竭尽全力履行职责）是申请信满分收尾！"}, {"id": "t1-s-not1", "tier": "t1", "cat": "小作文核心", "sub": "通知 & 会议纪要", "title": "⑧ 介绍类通知 Notice（完整三段原版）", "pos": "完整三段", "reuse": "★★★★★ 留学生欢迎晚会 / 校园比赛活动通知", "en": "Notice | [Date] | To [活动目的], [活动名称] will be held at our university [时间]. This notice is intended to provide some details about the activity and encourage more [目标人群] to take part. | The [activity / competition] will start at [开始时间] and end at [结束时间] in [地点]. It will include [活动内容 1] and [活动内容 2], providing [participants / students] with a platform to [活动意义 1] and [活动意义 2]. All [目标人群] are welcome to participate, and participants are expected to [参加要求 1] and [参加要求 2]. | Interested students should register before [报名截止时间]. For further information, please contact [相关部门/组织]. We sincerely hope that more [目标人群] will take an active part. | [组织名称]", "chunks": "To [目的], [活动] will be held at our university [时间]. / This notice is intended to provide some details and encourage more [人群] to take part. / The activity will start at [开始] and end at [结束] in [地点]. / It will include [内容 1] and [内容 2], providing students with a platform to [意义 1] and [意义 2]. / All [人群] are welcome to participate, and participants are expected to [要求]. / Interested students should register before [截止时间]. / For further information, please contact [部门]. We sincerely hope that more [人群] will take an active part.", "cn": "为[目的]，我校将于[时间]举办[活动]。本通知旨在介绍详情并鼓励参与。活动起止时间与地点、内容及提供平台意义、参与要求。有意者请于截止前报名，如需更多信息请联系有关部门，真诚欢迎积极参加。", "logic": "【介绍通知】P1 目的+时间+通知旨在介绍与鼓励 → P2 起止时间地点+内容+平台意义+参与要求 → P3 截止报名+联系+欢迎", "blanks": ["encourage", "platform", "participate", "register", "sincerely"], "tip": "providing ... with a platform to ...（提供平台）是通知类高频亮眼分词结构！"}, {"id": "t1-s-not2", "tier": "t1", "cat": "小作文核心", "sub": "通知 & 会议纪要", "title": "⑨ 招募类通知 Notice（完整三段原版）", "pos": "完整三段", "reuse": "★★★★ 志愿者招募 / 社团招新", "en": "Notice | [Date] | [活动/会议/项目] will be held [时间] at/in [地点]. To ensure the smooth organization of the event, this notice is intended to recruit [student volunteers / participants] who can provide necessary assistance during the event. | The event will [具体活动安排/内容]. Volunteers will be responsible for [职责 1], [职责 2] and [职责 3]. We are looking for students who have [要求 1], [要求 2] and [要求 3]. Previous experience in [相关经验] would be an advantage. | Interested students should register before [截止时间]. For further information, please contact [联系人/部门]. Qualified students are welcome to apply. | [组织名称]", "chunks": "[活动] will be held [时间] at/in [地点]. / To ensure the smooth organization of the event, / this notice is intended to recruit volunteers who can provide necessary assistance. / Volunteers will be responsible for [职责 1], [职责 2] and [职责 3]. / We are looking for students who have [要求 1], [要求 2] and [要求 3]. / Previous experience in [经验] would be an advantage. / Interested students should register before [截止时间]. For further information, please contact [部门]. Qualified students are welcome to apply.", "cn": "[活动]将于[时间]在[地点]举行。为确保顺利开展，现招募志愿者提供必要协助。志愿者负责……；希望申请者具备……；有相关经验更具优势。有意者请于截止前报名，欢迎符合条件的同学积极申请。", "logic": "【招募通知】P1 时间地点+确保顺利+招募协助 → P2 活动安排+三项职责+三项要求+经验优势 → P3 截止报名+联系+欢迎符合条件者申请", "blanks": ["organization", "recruit", "responsible", "Previous", "advantage"], "tip": "To ensure the smooth organization of the event 非常正式地道！"}, {"id": "t1-s-min", "tier": "t1", "cat": "小作文核心", "sub": "通知 & 会议纪要", "title": "⑩ 会议纪要 Minutes（王江涛+石雷鹏押题完整补漏！）", "pos": "完整格式", "reuse": "★★★★★ 押题双师均押！（AI英语学习 / 防食物浪费）", "en": "Minutes of the Meeting on [会议主题] | Time: [时间] / Place: [地点] / Present: [出席人] / Presided over by: [主持人] | Summary of the meeting: Our class held a discussion on [主题]. It focused on [核心议题]. We arrived at two main conclusions. First, [结论 1]. Second, [结论 2]. Finally, the monitor encouraged all students to [号召行动]. | Submitted by: Li Ming / Date: [日期]", "chunks": "Minutes of the Meeting on [主题] / (Time / Place / Present / Presided over by) / Our class held a discussion on [主题]. It focused on [议题]. / We arrived at two main conclusions. / First, [结论 1]. Second, [结论 2]. / Finally, the monitor encouraged all students to [号召行动]. / Submitted by: Li Ming", "cn": "关于[主题]的会议纪要（时间/地点/出席人/主持人）。会议概要：我班就[主题]召开讨论，聚焦[议题]。得出两项主要结论：第一……；第二……。最后班长号召大家……。提交人：李明，日期。", "logic": "【会议纪要】固定表头（时间地点出席主持） → 讨论主题与聚焦点 → 得出两条结论 → 最后号召行动 + Submitted by", "blanks": ["Minutes", "Presided", "discussion", "conclusions", "Submitted"], "tip": "⚠️ 超级关键补漏！原《诗兄万能模板》册漏了会议纪要，但英一小作文押题里王江涛和石雷鹏各押了 1 篇！"}, {"id": "t2-b-two1", "tier": "t2", "cat": "大作文进阶", "sub": "双图表作文", "title": "双图表｜第一段（完整原版）", "pos": "开头段", "reuse": "★★★ 年轻人健身情况与目的等两张图联动题", "en": "The charts provide information about [共同主题] from different perspectives. The first chart shows [表一主要信息], with [项目 A], [项目 B] and [项目 C] accounting for [数据 A], [数据 B] and [数据 C], respectively. The second chart, meanwhile, presents [表二主要信息], among which [突出项目] ranks first at [数据].", "chunks": "The charts provide information about [共同主题] from different perspectives. / The first chart shows [表一], with [A], [B] and [C] accounting for [数据], respectively. / The second chart, meanwhile, presents [表二], / among which [突出项目] ranks first at [数据].", "cn": "这些图表从不同角度展示了[共同主题]。第一张图展示……，其中A、B、C分别占……。第二张图则展示……，其中……以……位居第一。", "logic": "【双图P1】不同角度展示共同主题 → 表一（with ... accounting for ... respectively） → 表二（meanwhile / among which ranks first）", "blanks": ["perspectives", "accounting", "respectively", "meanwhile"], "tip": "双图表关键是把两张图放在同一共同主题下建立关联！"}, {"id": "t2-b-two2", "tier": "t2", "cat": "大作文进阶", "sub": "双图表作文", "title": "双图表｜第二段 & 第三段（完整原版）", "pos": "中间+结尾", "reuse": "★★★ 双图表深层原因与辩证结尾", "en": "[第二段] Taken together, the charts reveal both [积极方面/社会需求] and [问题/现实挑战]. The roots of this problem lie in a complex interaction between [层面一], [层面二] and [层面三]. It is for these reasons that [对象或指标] has undergone such a remarkable change. | [第三段] Taken as a whole, the charts offer a revealing snapshot of people's attitudes toward [具体话题]. While the overall outlook remains positive, the potential risks accompanying this development should not be overlooked. [主体一] should [行动一], while [主体二] should [行动二] and, where necessary, [主体三] should [行动三].", "chunks": "[P2] Taken together, the charts reveal both [积极面] and [现实挑战]. / The roots of this problem lie in a complex interaction between [层面一], [层面二] and [层面三]. / It is for these reasons that [对象] has undergone such a remarkable change. / [P3] Taken as a whole, the charts offer a revealing snapshot of people's attitudes toward [话题]. / While the overall outlook remains positive, the potential risks accompanying this development should not be overlooked. / [主体一] should..., while [主体二] should... and, where necessary, [主体三] should...", "cn": "【二段】综合来看图表既反映积极需求也揭示现实挑战。问题根源在于三层面复杂相互作用，正是这些原因使其发生显著变化。【三段】综合是态度的清晰缩影，虽总体前景积极但伴随风险不容忽视，三主体协同行动。", "logic": "【双图P2+P3】揭示积极与挑战 → 根源在三层交互 → 强调句总结显著变化；结尾：清晰缩影 + 前景积极但风险不容忽视 + 措施", "blanks": ["interaction", "undergone", "remarkable", "accompanying", "overlooked"], "tip": "It is for these reasons that... 是非常漂亮的强调句型！"}, {"id": "t2-b-txt1", "tier": "t2", "cat": "大作文进阶", "sub": "文字材料作文", "title": "文字材料｜第一段（含 4 种立场替换全保留）", "pos": "开头段", "reuse": "★★★ 奖励式教育 / 环境保护 / AI / 传统文化文字题", "en": "In modern society, few people are unaware of the importance of [话题]. The passage mainly argues that [作者核心观点]. I strongly agree with the author's argument. | [立场备选] 大体同意：I am broadly in agreement with the author's position. / 部分同意：While I agree with the general thrust of the argument, some qualifications are necessary. / 委婉不同意：I cannot fully agree with the author's argument.", "chunks": "In modern society, few people are unaware of the importance of [话题]. / The passage mainly argues that [作者观点]. / I strongly agree with the author's argument. / (备选：broadly in agreement / general thrust ... some qualifications are necessary / cannot fully agree)", "cn": "在现代社会，几乎无人不知[话题]的重要性。材料主要认为[作者观点]。我非常赞同作者观点。（附完整 3 种替换立场：大体同意 / 部分同意 / 委婉不同意）", "logic": "【文字P1】引出话题 → 概括作者核心观点 → 清晰表明立场（全同意/大体同意/部分同意/委婉不同意）", "blanks": ["unaware", "argues", "broadly", "qualifications"], "tip": "如果题目是“部分同意”，While I agree with the general thrust..., some qualifications are necessary 极其惊艳！"}, {"id": "t2-b-txt2", "tier": "t2", "cat": "大作文进阶", "sub": "文字材料作文", "title": "文字材料｜第二段（价值版 + 原因版双全）& 第三段", "pos": "中间+结尾", "reuse": "★★★ 完整保留讲义双版第二段与结尾", "en": "[正面价值版二段] The significance of [核心行为/品质] extends beyond its immediate effects on individuals. At the individual level, it can help people to [个人积极影响]. At the societal level, it may contribute to [社会积极结果]. Taken together, these benefits demonstrate that the value of [核心行为/品质] extends far beyond [表层价值]. | [原因分析版二段] Several factors may account for this phenomenon: the most immediate explanation is that [直接原因]. At a deeper level, however, the phenomenon can be traced to [深层原因]. Therefore, this trend results from the interaction of economic, technological, cultural and social factors. | [第三段] The discussion above therefore reinforces the view that [核心观点]. [主体一] should [措施一], while [主体二] should [措施二]. If these measures are implemented consistently, meaningful progress can be achieved.", "chunks": "[价值版] The significance extends beyond its immediate effects on individuals. At the individual level... At the societal level... Taken together, the value extends far beyond [表层价值]. / [原因版] Several factors may account for this phenomenon: the most immediate explanation is... At a deeper level, traced to... interaction of economic, technological, cultural and social factors. / [P3] The discussion above therefore reinforces the view that [核心观点]. [主体一] should..., while [主体二] should... If these measures are implemented consistently, meaningful progress can be achieved.", "cn": "【二段】正面价值类套个人+社会双层价值；原因分析类套直接+深层+四因素交互。【三段】上述讨论进一步印证核心观点，双主体落实措施，若持续实施便能取得实质进展。", "logic": "【文字P2+P3】二段按材料选价值版或原因版（全复用母骨架） → 三段印证观点（reinforces）+ 措施 + 持续落实获进展", "blanks": ["significance", "reinforces", "measures", "implemented", "consistently"], "tip": "reinforces the view（进一步印证观点）+ implemented consistently（持续落实）非常学术规范。"}, {"id": "t2-s-inq", "tier": "t2", "cat": "小作文防冷门", "sub": "其余 5 类书信", "title": "⑪ 咨询／询问类书信（完整三段原版）", "pos": "完整三段", "reuse": "★★★ 询问活动/课程/住宿/报名信息", "en": "Dear Sir or Madam, | I hope this letter finds you well. I am [身份+相关背景], and I am writing to ask for further information about [咨询事项]. | I would like to know more about [咨询主题]. First, I would like to know [问题 1]. I would also be grateful if you could tell me [问题 2]. If possible, I would also like to know [问题 3/补充要求]. | I would be grateful if you could provide me with the requested information. Thank you for your time and assistance, and I look forward to hearing from you soon. | Yours faithfully, Li Ming", "chunks": "I hope this letter finds you well. I am [身份], and I am writing to ask for further information about [事项]. / I would like to know more about [主题]. First, I would like to know [问题 1]. / I would also be grateful if you could tell me [问题 2]. / If possible, I would also like to know [问题 3]. / I would be grateful if you could provide me with the requested information. / Thank you for your time and assistance, and I look forward to hearing from you soon.", "cn": "希望您一切安好。我是[身份]，写信想进一步咨询[事项]。首先想知道[问题1]；如果您能告知[问题2]我将十分感谢；如果可以还想了解[问题3]。如能提供所需信息不胜感激，感谢时间与帮助，期待尽快回复。", "logic": "【咨询信】P1 问候+身份+进一步询息 → P2 三个递进礼貌提问句式 → P3 盼提供信息+谢时间帮助+期待回复", "blanks": ["further", "grateful", "requested", "assistance"], "tip": "致陌生机构（Dear Sir or Madam）落款必须用 Yours faithfully,！"}, {"id": "t2-s-wel", "tier": "t2", "cat": "小作文防冷门", "sub": "其余 5 类书信", "title": "⑫ 欢迎类书信（完整三段原版）", "pos": "完整三段", "reuse": "★★★ 常与建议/介绍组合（留学生来华/来校）", "en": "Dear [姓名], | I am very glad to hear that you are coming to [地点]. Welcome to [地点]! I am sure you will have a wonderful time here. | There are many things you can look forward to during your stay here. We can [活动 1], [活动 2] and [活动 3] together. If you are interested in [某方面/某种文化], we can also [活动 4/补充体验]. These experiences will give you a good opportunity to learn more about [历史/文化/日常生活/地方传统]. | Once again, welcome to [地点]. I sincerely hope you will enjoy your stay here, and I look forward to seeing you soon. | Yours sincerely, Li Ming", "chunks": "I am very glad to hear that you are coming to [地点]. Welcome to [地点]! I am sure you will have a wonderful time here. / There are many things you can look forward to during your stay here. / We can [活动 1], [活动 2] and [活动 3] together. / If you are interested in [文化], we can also [活动 4]. / These experiences will give you a good opportunity to learn more about [地方传统]. / Once again, welcome to [地点]. I sincerely hope you will enjoy your stay here, and I look forward to seeing you soon.", "cn": "听说你要来[地点]非常高兴，欢迎来到这里，相信你会度过愉快时光。这里有很多值得期待的活动：我们可以一起……；若对某文化感兴趣还可以……；这些经历让你更好了解当地历史文化。再次欢迎，期待很快相见。", "logic": "【欢迎信】P1 欣闻到来+热烈欢迎 → P2 值得期待的活动安排+了解文化的机会 → P3 再次欢迎+期待相见", "blanks": ["wonderful", "experiences", "opportunity", "sincerely"], "tip": "注意原文 PDF 排版有两行错位，这里已为你完全修复还原成最顺畅的正文！"}, {"id": "t2-s-con", "tier": "t2", "cat": "小作文防冷门", "sub": "其余 5 类书信", "title": "⑬ 祝贺类书信（完整三段原版）", "pos": "完整三段", "reuse": "★★★ 祝贺升学/获奖/毕业/新工作", "en": "Dear [姓名], | I am really happy to hear that [对方取得的成绩/好消息]. Congratulations on this wonderful achievement! All your hard work has finally paid off. | You truly deserve this achievement after all the effort you have made. I know that you [过去付出的努力], and remained focused even when [遇到的困难]. [新的阶段/机会] will bring you many new opportunities to [机会 1], [机会 2] and [机会 3]. I hope you will make good use of these opportunities and enjoy this exciting new stage of life. | Congratulations again on your achievement. I look forward to hearing from you soon. | Best wishes, Li Ming", "chunks": "I am really happy to hear that [好消息]. Congratulations on this wonderful achievement! All your hard work has finally paid off. / You truly deserve this achievement after all the effort you have made. / I know that you [过去努力], and remained focused even when [困难]. / [新阶段] will bring you many new opportunities to [机会 1/2/3]. / I hope you will make good use of these opportunities and enjoy this exciting new stage of life. / Congratulations again on your achievement. I look forward to hearing from you soon.", "cn": "听说[好消息]真高兴，祝贺佳绩，努力终于有了回报！你完全配得上这份成绩，我知道你过去付出努力、困难时仍专注坚持。新阶段将带来许多新机会，望充分利用、享受精彩新阶段。再次祝贺，期待回信。", "logic": "【祝贺信】P1 欣闻佳绩+祝贺+努力终有回报 → P2 配得上成绩（回顾努力与坚持）+展望新阶段机会 → P3 再次祝贺+期待回复", "blanks": ["Congratulations", "achievement", "deserve", "remained", "opportunities"], "tip": "All your hard work has finally paid off（努力终于有了回报）也祝小许自己考研上岸！"}, {"id": "t2-s-com", "tier": "t2", "cat": "小作文防冷门", "sub": "其余 5 类书信", "title": "⑭ 投诉类书信（完整三段原版）", "pos": "完整三段", "reuse": "★★ 网购商品/服务质量/噪音投诉", "en": "Dear Sir or Madam, | I am a customer who [购买/使用产品或服务的背景]. I am writing to express my dissatisfaction with [产品/服务] because it has developed several serious problems. | I would like to draw your attention to these problems. First, [问题 1]. In addition, [问题 2], making it difficult for me to [造成的具体影响]. Since [购买时间/相关背景], I would therefore like to request either [解决方案 1] or [解决方案 2]. | I sincerely hope that appropriate action will be taken to resolve this matter promptly. I can provide [订单号/购买记录/相关材料] if needed. Thank you for your attention to this matter, and I look forward to your reply. | Yours faithfully, Li Ming", "chunks": "I am a customer who [购买背景]. I am writing to express my dissatisfaction with [产品] because it has developed several serious problems. / I would like to draw your attention to these problems. First, [问题 1]. In addition, [问题 2], making it difficult for me to [影响]. / Since [背景], I would therefore like to request either [方案 1] or [方案 2]. / I sincerely hope that appropriate action will be taken to resolve this matter promptly. / I can provide [订单号] if needed. Thank you for your attention, and I look forward to your reply.", "cn": "我是[背景]的一名顾客，因[产品/服务]出现严重问题，特写信表达不满。请贵方关注：首先……；此外……使我难以……。因此请求[方案1]或[方案2]。真诚希望采取适当措施尽快解决，需要时可提供订单号，感谢关注并期待回复。", "logic": "【投诉信】P1 顾客身份+表达不满+严重问题 → P2 提请重视两问题及影响 + 请求二选一方案 → P3 盼尽快妥善解决+可提供凭证+待复", "blanks": ["dissatisfaction", "attention", "request", "appropriate", "promptly"], "tip": "投诉信不要寒暄！直接亮身份与不满，结尾用 Yours faithfully,。"}, {"id": "t2-s-enc", "tier": "t2", "cat": "小作文防冷门", "sub": "其余 5 类书信", "title": "⑮ 鼓励类书信（完整三段原版）", "pos": "完整三段", "reuse": "★★ 鼓励同学参与公益/校园活动", "en": "Dear [学生们/姓名], | I hope everything is going well with you. [活动/项目] will be held [时间/地点], and I am writing to tell you more about the event and encourage everyone to take an active part. | Here are some details about the activity. [活动] will be held [具体时间] at/in [具体地点]. You can [活动内容 1], [活动内容 2], or [活动内容 3]. [活动成果/所得款项] will be used to [活动目的]. By taking part, we can not only [积极意义 1] but also [积极意义 2]. | I sincerely hope that more students will take an active part in the activity. Thank you for your support, and I look forward to seeing you there. | Yours sincerely, Li Ming", "chunks": "I hope everything is going well with you. [活动] will be held [时间/地点], and I am writing to tell you more and encourage everyone to take an active part. / Here are some details about the activity. [活动] will be held [时间] at [地点]. You can [内容 1/2/3]. / [成果/款项] will be used to [目的]. By taking part, we can not only [意义 1] but also [意义 2]. / I sincerely hope that more students will take an active part. Thank you for your support, and I look forward to seeing you there.", "cn": "希望大家一切顺利。[活动]将于[时间/地点]举行，写信介绍安排并鼓励大家积极参加。具体安排如下：时间地点、内容选项、成果用途，通过参与我们不仅能……还能……。真诚希望更多同学积极参与，感谢支持，期待现场相见。", "logic": "【鼓励信】P1 问候+预告活动+鼓励参与 → P2 具体安排+成果用途+not only...but also双重意义 → P3 盼积极参与+谢支持+现场见", "blanks": ["encourage", "active", "support", "seeing"], "tip": "如果是鼓励受挫的朋友，直接用 T1 建议信 + 祝贺/鼓励句即可。"}, {"id": "t2-s-ann1", "tier": "t2", "cat": "小作文防冷门", "sub": "3 类告示完整版", "title": "⑯ 变更提醒类告示 Announcement（完整三段原版）", "pos": "完整三段", "reuse": "★★ 施工 / 讲座延期 / 图书馆临时闭馆 / 改地点", "en": "Announcement | [Date] | Due to [变更/维修/施工原因], [场所/设施/活动] will [temporarily close / be unavailable / be postponed / be changed] from [开始时间] to [结束时间]. This announcement is intended to inform students of [变更内容] and provide some necessary information. | During this period, [具体影响 1], and [具体影响 2]. [原有安排] will be [调整方式/替代安排]. Students who need [相关需求] may [替代方案]. Students are advised to [提醒事项 1] and [提醒事项 2]. | For further information, please contact [相关部门/工作人员]. We apologize for any inconvenience caused and sincerely appreciate your understanding and cooperation. | [组织/部门名称]", "chunks": "Due to [原因], [场所/活动] will temporarily close / be postponed from [开始] to [结束]. / This announcement is intended to inform students of [变更] and provide some necessary information. / During this period, [影响 1] and [影响 2]. [原安排] will be [调整]. Students who need [需求] may [替代方案]. / Students are advised to [提醒 1] and [提醒 2]. / For further information, please contact [部门]. We apologize for any inconvenience caused and sincerely appreciate your understanding and cooperation.", "cn": "由于[原因]，[场所/活动]将于[起止时间]暂时关闭/延期。本告示旨在说明变更并提供必要信息。在此期间的影响、替代安排与提醒事项。如需更多信息请联系有关部门。对造成的不便深表歉意，衷心感谢理解与配合。", "logic": "【变更告示】P1 原因+起止变更+告知目的 → P2 期间影响+替代方案+注意事项 → P3 联系方式+致歉+感谢理解配合", "blanks": ["temporarily", "postponed", "advised", "apologize", "cooperation"], "tip": "四个变更核心表达：temporarily close / be unavailable / be postponed / be changed。"}, {"id": "t2-s-ann2", "tier": "t2", "cat": "小作文防冷门", "sub": "3 类告示完整版", "title": "⑰ 失物类告示 FOUND（完整原版）", "pos": "两段格式", "reuse": "★★ 失物招领 FOUND / 寻物启事 LOST", "en": "FOUND | [Date] | A [物品名称+基本特征] was found [时间] at/in [地点]. It was found near [具体位置] and contains [内部物品/明显特征]. To make sure that [物品名称] is returned to the right person, anyone who wishes to claim it should bring a student ID card or another valid form of identification, or provide detailed information about its appearance and contents. The owner may come to the information desk on the first floor of [相关部门] before this Friday. | For further information, please contact [工作人员/相关部门]. | [组织/部门名称]", "chunks": "A [物品+特征] was found [时间] at/in [地点]. It was found near [位置] and contains [内容/特征]. / To make sure that [物品] is returned to the right person, / anyone who wishes to claim it should bring a student ID card or another valid form of identification, / or provide detailed information about its appearance and contents. / The owner may come to the information desk on the first floor of [部门] before this Friday. / For further information, please contact [部门].", "cn": "[时间]在[地点]发现一个[物品+特征]，位于[位置]附近，内含[物品]。为确保物归原主，认领者请携带学生证或其他有效证件，或提供外观及内部详情。失主可于本周五前至[部门]一楼咨询台认领。详情联系相关人员。", "logic": "【失物招领】时间地点拾得物品及特征 → 核验身份/描述细节以防冒领 → 认领地点与截止时间 → 联系方式", "blanks": ["contains", "claim", "identification", "appearance", "contents"], "tip": "认领动词用 claim！若是寻物启事（LOST），把 was found 改成 I lost my...。"}, {"id": "t2-s-ann3", "tier": "t2", "cat": "小作文防冷门", "sub": "3 类告示完整版", "title": "⑱ 结果公布类告示 Announcement（完整三段原版）", "pos": "完整三段", "reuse": "★★ 志愿者录取 / 比赛获奖 / 奖学金名单公布", "en": "Announcement | [Date] | The selection of [评选/比赛/招募项目] has recently been completed. This announcement is intended to inform [students / applicants / participants] of the results and provide some information about the following arrangements. | A total of [人数] [students / applicants / participants] have been [selected / awarded / admitted] based on [评选标准 1], [评选标准 2] and [评选标准 3]. The selected [students / volunteers / winners] will [后续任务/获得内容]. [培训/颁奖/后续活动] will be held at [时间] in [地点]. All [入选者/获奖者] are required to [后续要求 1] and [后续要求 2]. | For further information, please contact [相关部门/组委会]. Congratulations to all [successful applicants / winners / selected students]. | [组织/部门名称]", "chunks": "The selection of [项目] has recently been completed. / This announcement is intended to inform [人群] of the results and provide information about the following arrangements. / A total of [人数] [人群] have been selected based on [标准 1/2/3]. / The selected [人群] will [后续内容]. [后续活动] will be held at [时间] in [地点]. All [入选者] are required to [要求 1/2]. / For further information, please contact [部门]. Congratulations to all successful applicants.", "cn": "[项目]的选拔工作近日已完成，本告示旨在公布结果并介绍后续安排。根据三项标准共入选[人数]人，入选者将……，后续培训/颁奖时间地点及要求。如需更多信息请联系相关部门，祝贺所有入选同学。", "logic": "【结果公布】P1 选拔完成+公布结果与安排 → P2 入选人数与标准+后续任务/活动时间地点与要求 → P3 联系+祝贺", "blanks": ["selection", "completed", "arrangements", "applicants", "required"], "tip": "based on [标准1], [标准2] and [标准3] 极其百搭！"}, {"id": "t2-s-nt1", "tier": "t2", "cat": "小作文防冷门", "sub": "4 类便签完整版", "title": "⑲ 道歉类留言便签 Note（完整原版）", "pos": "便签三段", "reuse": "★★ 迟到 / 无法赴约 / 未能按时归还留言", "en": "Note | (Dear) [Name], | I'm sorry that [需要道歉的事情/可能发生的问题]. | I have to [原因 1], so [具体影响/迟到/无法参加]. [相关安排] will [时间/地点/原计划]. Please [补救要求 1], [不需要等待/其他要求]. If [可能发生的情况], please [补救要求 2]. I will [做法] as soon as [条件/原因结束]. | I'm sorry again for any inconvenience this may cause. Thank you for your understanding, and I will try my best to [补救/尽快完成]. | (Yours,) Li Ming", "chunks": "I'm sorry that [道歉之事]. / I have to [原因], so [具体影响]. [相关安排] will [原计划]. / Please [补救要求 1]. If [情况], please [要求 2]. I will [做法] as soon as [条件]. / I'm sorry again for any inconvenience this may cause. / Thank you for your understanding, and I will try my best to [补救].", "cn": "很抱歉[事情]。因为我需要[原因]，所以[影响]。相关安排照常，请[要求1]，如发生……请[要求2]，一等条件结束我会尽快……。再次致歉，感谢理解，我会尽力补救。", "logic": "【道歉便签】直接致歉 → 原因与影响 + 替代嘱托 + 尽快跟进 → 再次致歉与感谢理解", "blanks": ["sorry", "inconvenience", "understanding"], "tip": "便签特点：开头直奔主题，不需要寒暄！"}, {"id": "t2-s-nt2", "tier": "t2", "cat": "小作文防冷门", "sub": "4 类便签完整版", "title": "⑳ 告知提醒类留言便签 Note（完整原版）", "pos": "便签三段", "reuse": "★★ 会议/活动时间地点变更留言提醒", "en": "Note | (Dear) [Name], | I'm writing this note to let you know that [需要告知的变化/重要事项]. | [活动/会议/安排] will now be held at [时间] in [地点]. It will mainly [活动内容/讨论事项], including [内容 1], [内容 2] and [内容 3]. Please [提前准备 1] and remember to [提前准备 2]. [其他安排] remain unchanged, and [活动/会议] is expected to last for about [时长]. | Please be sure to note [新的时间/地点/重要事项] and [具体提醒]. Let me know if you have any questions. | (Yours,) Li Ming", "chunks": "I'm writing this note to let you know that [重要变化]. / [活动] will now be held at [时间] in [地点]. It will mainly [内容], including [1/2/3]. / Please [准备 1] and remember to [准备 2]. [其他] remain unchanged, and [活动] is expected to last for about [时长]. / Please be sure to note [新时间地点] and [提醒]. Let me know if you have any questions.", "cn": "写这张便条是想告诉你[重要变化]。活动现改于[时间][地点]举行，主要内容包括……，请提前准备……，其他安排不变，预计持续[时长]。请务必留意新时间地点，有问题告诉我。", "logic": "【告知便签】说明便条目的 → 新时间地点+主要内容+准备事项+其余不变与时长 → 务必留意+有问题联系", "blanks": ["including", "remember", "unchanged", "expected"], "tip": "remain unchanged（保持不变）和 is expected to last for（预计持续）超实用！"}, {"id": "t2-s-nt3", "tier": "t2", "cat": "小作文防冷门", "sub": "4 类便签完整版", "title": "㉑ 邀请类留言便签 Note（完整原版）", "pos": "便签三段", "reuse": "★★ 简短邀请室友/同学参加活动", "en": "Note | (Dear) [Name], | I'd like to invite you to [活动名称] organized by [组织者] [时间]. | The activity will begin at [开始时间] in [地点] and last for about [时长]. It will include [活动内容 1], [活动内容 2] and [活动内容 3]. [参与情况/背景], so it will be a good opportunity to [好处 1], [好处 2] and [好处 3]. Please [准备事项 1], [准备事项 2] and arrive [提前时间] early so that [原因/准备需要]. | I sincerely hope you can join us. Please let me know by [截止时间] whether you are available. | (Yours,) Li Ming", "chunks": "I'd like to invite you to [活动] organized by [组织者] [时间]. / The activity will begin at [时间] in [地点] and last for about [时长]. It will include [内容 1/2/3]. / [背景], so it will be a good opportunity to [好处 1/2/3]. / Please [准备] and arrive [提前时间] early so that [原因]. / I sincerely hope you can join us. Please let me know by [截止时间] whether you are available.", "cn": "想邀请你参加[组织者]于[时间]举办的[活动]。活动开始时间地点与时长、三项内容、好机会、准备与提前到达提醒。真诚希望你加入，请在[截止时间]前告知是否有空。", "logic": "【邀请便签】直接邀请 → 时间地点时长+内容+好处+准备提前到 → 真诚盼加入+截止前告知是否有空", "blanks": ["organized", "opportunity", "whether", "available"], "tip": "by [截止时间] whether you are available（截止前告知是否有空）非常地道！"}, {"id": "t2-s-nt4", "tier": "t2", "cat": "小作文防冷门", "sub": "4 类便签完整版", "title": "㉒ 请求帮助类留言便签 Note（完整原版）", "pos": "便签三段", "reuse": "★★ 请室友/朋友帮忙代取/代交/照看", "en": "Note | (Dear) [Name], | I'm writing this note to ask if you could help me [请求帮助的事情]. | I have to [原因], so I cannot [自己无法完成的事情] myself. [需要处理的物品/材料] have been [准备情况/存放位置], including [内容 1] and [内容 2]. Could you please [具体请求] before [截止时间]? After [完成事项], please [反馈方式], so that I can make sure [确认目的]. | I would greatly appreciate your help. Thank you very much for your time and kindness. | (Yours,) Li Ming", "chunks": "I'm writing this note to ask if you could help me [请求之事]. / I have to [原因], so I cannot [某事] myself. / [物品/材料] have been [存放位置], including [1] and [2]. / Could you please [具体请求] before [截止时间]? / After [完成], please [反馈方式], so that I can make sure [目的]. / I would greatly appreciate your help. Thank you very much for your time and kindness.", "cn": "写这张便条是想请你帮我[某事]。因我需要[原因]无法亲自办理，材料已放在[位置]，你能帮我在[截止前][具体请求]吗？完成后请[反馈方式]以便我确认。非常感激你的帮助，感谢时间与好意。", "logic": "【求助便签】直接说明求助事项 → 原因+物品存放位置+截止前具体请求+完成后反馈 → 非常感激时间与善意", "blanks": ["including", "greatly", "appreciate", "kindness"], "tip": "4 类便签全保留完毕，考场哪怕出冷门便签也稳操胜券！"}];
+const ERA_PHRASES = [{"en": "In an age of artificial intelligence", "cn": "在人工智能时代"}, {"en": "In an age of lifelong learning", "cn": "在终身学习的时代"}, {"en": "In an age of digital transformation", "cn": "在数字化转型时代"}, {"en": "In an age of increasing academic pressure", "cn": "在学业压力不断增加的时代"}, {"en": "In an age of social media", "cn": "在社交媒体时代"}, {"en": "In an age of climate change", "cn": "在气候变化的时代"}, {"en": "In an age of information overload", "cn": "在信息过载的时代"}, {"en": "In an age of growing environmental awareness", "cn": "在环保意识不断增强的时代"}, {"en": "In an age of fierce competition", "cn": "在竞争激烈的时代"}, {"en": "In an age of rapid urbanization", "cn": "在快速城市化的时代"}, {"en": "In an age of growing economic uncertainty", "cn": "在经济不确定性不断增加的时代"}, {"en": "In an age of fast-paced living", "cn": "在快节奏生活的时代"}, {"en": "In an age of globalization", "cn": "在全球化时代"}, {"en": "In an age of population ageing", "cn": "在人口老龄化时代"}, {"en": "In an age of increasing cultural exchange", "cn": "在文化交流日益频繁的时代"}, {"en": "In an age of changing family structures", "cn": "在家庭结构不断变化的时代"}, {"en": "In an age of constant comparison", "cn": "在人们不断相互比较的时代"}, {"en": "In an age of growing social pressure", "cn": "在社会压力不断增加的时代"}];
+const SOCIAL_BACKGROUNDS = [{"en": "rapid technological development", "cn": "科技快速发展"}, {"en": "growing economic uncertainty", "cn": "经济不确定性不断增加"}, {"en": "changing family structures", "cn": "家庭结构不断变化"}, {"en": "growing social competition", "cn": "社会竞争日益激烈"}, {"en": "increasing academic pressure", "cn": "学业压力不断增加"}, {"en": "escalating climate crisis", "cn": "不断升级的气候危机"}, {"en": "rapid urbanization", "cn": "城市化快速推进"}, {"en": "unprecedented urban expansion", "cn": "史无前例的城市扩张"}, {"en": "mass migration to metropolitan areas", "cn": "向大都市的大规模人口迁移"}, {"en": "population ageing", "cn": "人口老龄化"}, {"en": "the transformation of traditional family dynamics", "cn": "传统家庭动态的转变"}];
+const TOPIC_BANKS = [{"name": "🏠 家庭伦理与教育（押 6 次 ★★★★★）", "tag": "陪着不等于陪伴 / 终身学习 / 奖励式教育 / 亲子沟通 / 文科价值", "words": [["staying together ≠ accompanying", "陪着不等于陪伴"], ["indifference / ignore", "漠不关心 / 忽视"], ["hinder children's growth", "阻碍孩子成长"], ["improve the parent-child relationship", "改善亲子关系"], ["pay attention to psychological needs", "关注心理需求"], ["generation gap / family bond", "代沟 / 亲情纽带"], ["internal / inner motivation", "内在动力"], ["incentive-based parenting", "奖励式养育"], ["lifelong learning / further study", "终身学习 / 继续学习"], ["maintain a competitive edge", "保持竞争优势"], ["adapt to job requirements", "适应岗位要求"], ["critical thinking & human empathy", "批判性思维与人文共情"]]}, {"name": "🌍 环境与公共文明（押 5 次 ★★★★★）", "tag": "新能源车 / 无障碍设施 / 急救普及 / 环保 / 举手之劳", "words": [["new-energy vehicles", "新能源汽车"], ["eco-friendly / sustainable development", "环保的 / 可持续发展"], ["raise environmental awareness", "提升环保意识"], ["reduce, reuse and recycle", "减排、复用、循环利用"], ["accessible pathway / barrier-free access", "无障碍通道"], ["people with limited mobility", "行动不便者"], ["remove barriers to mobility", "消除出行障碍"], ["an inclusive social atmosphere", "包容的社会氛围"], ["first aid knowledge / health literacy", "急救知识 / 健康素养"], ["emergency response skills", "应急反应技能"], ["shoulder social responsibility", "承担社会责任"], ["uncivilized behavior / drop litter", "不文明行为 / 乱扔垃圾"]]}, {"name": "🤖 科技与人关系（押 3 次 ★★★）", "tag": "AI 工具双刃剑 / 点外卖频次 / AI 英语学习会议纪要", "words": [["a double-edged sword", "一把双刃剑"], ["over-reliance / overdependence on AI", "对 AI 过度依赖"], ["think critically, independently and creatively", "批判性/独立/创造性思考"], ["view AI as a collaborative partner", "将 AI 视为协作伙伴"], ["enhance learning efficiency", "提高学习效率"], ["offer quick solutions", "提供快速解决方案"], ["weaken creativity", "削弱创造力"], ["combine AI tools with independent recitation", "将智能工具与独立背诵结合"], ["quickening pace of urban life", "都市生活节奏加快"], ["ordering takeout / express delivery", "点外卖 / 快递业"], ["use technological tools rationally", "理性使用科技工具"], ["regulation & foresight", "监管与远见"]]}, {"name": "💪 个人品质与健康（押 4 次 ★★★★）", "tag": "自信 / 偶像崇拜 / 热门与热爱 / 年轻人健身与亚健康", "words": [["the lack of confidence", "缺乏自信"], ["be equipped with bravery", "具备勇气"], ["take the first step", "迈出第一步"], ["idol worship / idolatry", "偶像崇拜"], ["popular/emerging majors vs. personal interests", "热门新兴专业 vs 个人兴趣"], ["balance interests with career prospects", "兼顾兴趣与就业前景"], ["avoid following trends blindly", "避免盲目跟风"], ["conduct a self-assessment", "进行自我评估"], ["play to one's strengths", "发挥个人优势"], ["sedentary lifestyles / sub-health", "久坐生活方式 / 亚健康"], ["ease pressure / stress relief", "缓解压力"], ["keep physically and mentally sound", "保持身心健康"]]}, {"name": "🏮 文化传承与交流（小作文押 10 次 ★★★★★）", "tag": "古建筑 / 京剧 / 中医 / 中国茶 / 孔子 / 武术 / 传统工艺传承", "words": [["intangible cultural heritage", "非物质文化遗产"], ["revitalize tradition / breathe new life into", "让传统焕发新活力"], ["pass down from generation to generation", "代代相传"], ["the fusion of ancient wisdom and modern tech", "古老智慧与现代科技融合"], ["wooden structures & upturned eaves", "木制结构与飞檐"], ["harmony between man and nature", "人与自然和谐"], ["symmetrical layout & cultural connotations", "对称布局与文化内涵"], ["Peking Opera / facial makeup / quintessence", "京剧 / 脸谱 / 精髓"], ["Traditional Chinese Medicine (TCM) / health maintenance", "中医 / 养生"], ["brew tea / elegance / profound", "泡茶 / 雅致 / 深邃"], ["Confucian thought / enduring wisdom", "儒家思想 / 不朽智慧"], ["cultural identity & sense of belonging", "文化认同与归属感"]]}];
+const DRILLS = [{"type": "大作文 · 图画负面（T1核心）", "title": "石雷鹏押题：《陪着不等于陪伴》", "desc": "沙发上爸爸低头玩手机，儿子一脸困惑问“爸爸你在听我说话吗？”", "template": "T1 图画负面完整模板 + 母骨架 t0-03", "slots": ["indifference to children", "hinder the parent-child relationship", "pay attention to children's psychological needs", "put down smartphones and communicate sincerely"]}, {"type": "大作文 · 客观中立（T1核心）", "title": "石雷鹏押题：《人工智能工具的使用》", "desc": "年轻人用 AI 直接生成并复制答案，“作业‘已完成’”。", "template": "T1 图画客观中立完整模板 + t0-01/t0-06", "slots": ["In an age of artificial intelligence", "enhance learning efficiency", "over-reliance on AI", "weaken critical and independent thinking", "view AI as a collaborative partner"]}, {"type": "大作文 · 图画图表混合（T1核心）", "title": "石雷鹏押题：《公共场所无障碍通道的普及》", "desc": "左图残障人士坐轮椅轻松通过无障碍通道；右图某市无障碍设施比例从 56% 升至 85%。", "template": "T1 图画图表混合模板 + t0-04 双层价值", "slots": ["accessible pathways", "people with limited mobility", "get around independently", "an inclusive and harmonious society"]}, {"type": "大作文 · 静态图表（T1核心）", "title": "石雷鹏押题：《在职群体继续学习的目的》", "desc": "条形图：提升岗位技能 65%，学新领域知识 48%，个人兴趣 37%，拿文凭证书 26%。", "template": "T1 静态图表模板 + t0-05 原因分析", "slots": ["enhancing current job skills", "lifelong learning", "fierce competition and rapid AI advances", "maintain a competitive edge"]}, {"type": "大作文 · 正反对比（T1核心）", "title": "石雷鹏押题：《热门专业 vs 个人热爱》", "desc": "选专业/职业时，一人盲目追逐热门，一人兼顾个人兴趣与长远热爱。", "template": "T1 正反对比模板 + t0-06 让步转折", "slots": ["popular and emerging majors", "job prospects", "avoid following trends blindly", "balance personal interests with career prospects"]}, {"type": "大作文 · 动态图表（T1核心）", "title": "石雷鹏押题：《燃油车与新能源汽车国内销量》", "desc": "2025 上半年新能源车从 79 万稳步升至 112 万，5 月超越燃油车（波动在 110 万左右）。", "template": "T1 动态图表模板 + t0-05 原因分析", "slots": ["new-energy vehicles", "surpassed gasoline-powered cars", "eco-friendly and cost-effective", "promote sustainable development"]}, {"type": "大作文 · 图画正面（T1核心）", "title": "石雷鹏押题：《中国传统艺术的传承》", "desc": "左图老工匠向年轻人传授传统云纹技艺；右图年轻人自信向同龄人展示云纹设计。", "template": "T1 图画正面模板 + t0-04 双层价值", "slots": ["intangible cultural heritage", "revitalize traditional crafts", "fusion of ancient wisdom and modern platforms", "pass down cultural roots"]}, {"type": "大作文 · 文字材料（T2进阶）", "title": "石雷鹏押题：《奖励式教育 vs 内在动力》", "desc": "材料指出考试得 A 给奖励虽短期有效，但长远会破坏孩子的内在学习动力。", "template": "T2 文字材料模板 + 价值版二段", "slots": ["incentive-based parenting", "internal motivation", "depend on external prizes", "cultivate genuine interest in learning"]}, {"type": "小作文 · 介绍信+邀请（T1核心）", "title": "王江涛押题：《介绍中国古建筑并邀请参观》", "desc": "回复外国朋友 Paul：介绍中国古建筑特色与文化内涵，并邀请去校园附近展览馆。", "template": "T1 介绍信 + 邀请结尾句", "slots": ["wooden structures and upturned eaves", "harmony between man and nature", "symmetrical layout", "cultural connotations", "exhibition hall near our campus"]}, {"type": "小作文 · 推荐信（T1核心）", "title": "石雷鹏押题：《推荐人工智能学习工具》", "desc": "外国朋友寻找提高学习效率的 AI 工具，写信推荐一款并说明理由。", "template": "T1 推荐信 + t0-11 三要点衔接", "slots": ["enhance learning efficiency", "information collection", "save time and energy", "suit your specific needs"]}, {"type": "小作文 · 道歉信（T1核心）", "title": "石雷鹏押题：《因考研冲突无法接机的道歉与安排》", "desc": "原本答应周六去机场接外国朋友 James，因考研日期撞车无法前往，道歉并请好友代接。", "template": "T1 道歉信", "slots": ["pick you up at the airport", "national postgraduate entrance exam", "ask my best friend to pick you up instead", "show you around after the test"]}, {"type": "小作文 · 会议纪要（T1补漏）", "title": "王江涛押题：《AI 时代英语学习会议纪要》", "desc": "作为班级秘书记录班会：如何合理用 AI 学英语（辅助背词/口语纠错 + 避免过度依赖）。", "template": "T1 会议纪要 ⚠️ 押题防冷门", "slots": ["Minutes of the Meeting", "assist in vocabulary memorization and oral practice", "avoid over-reliance on AI", "combine intelligent tools with independent recitation"]}];
+
+const STORAGE_KEY = "xiaoxu_kaoyan_essay_srs_v2_full";
+const CHEERS = [
+  "小许太棒啦！又把一个核心模块焊进大脑啦 ☁️✨",
+  "脱口而出！考场上写到这段肯定顺手到飞起 🚀",
+  "太稳了！喝口热水歇一歇，你离上岸又近了一步 💙",
+  "这一块彻底拿下，脑子又轻了一大截！🎉",
+  "一战成硕预定！浅蓝色好运正在派送中 ☁️"
+];
+
+let state = {
+  tab: "t0",
+  stage: 1,
+  sub: "全部",
+  sprint: false,
+  showChunks: true,
+  rate: 0.9,
+  srs: {},
+  revealed: {},
+  drillIdx: 0,
+  timerSec: 30,
+  timerId: null
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") state.srs = parsed;
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.srs)); } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function cleanTextForSpeech(en) {
+  return en
+    .replace(/\[[^\]]+\]/g, " something ")
+    .replace(/\|/g, ". ")
+    .replace(/\(备选：[^)]+\)/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function speakText(text) {
+  if (!("speechSynthesis" in window)) {
+    showToast("当前浏览器暂不支持朗读，建议点击右上角用 Safari / Chrome 打开～");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(cleanTextForSpeech(text));
+  u.lang = "en-US";
+  u.rate = state.rate;
+  window.speechSynthesis.speak(u);
+}
+
+function toggleSpeed() {
+  state.rate = state.rate === 0.9 ? 1.05 : state.rate === 1.05 ? 0.78 : 0.9;
+  document.getElementById("speedBtn").textContent = "🔊 " + state.rate + "x";
+  showToast("朗读语速已切换为 " + state.rate + "x");
+}
+
+function toggleChunks() {
+  state.showChunks = !state.showChunks;
+  document.getElementById("chunkBtn").classList.toggle("active", state.showChunks);
+  render();
+}
+
+function setTab(tab) {
+  state.tab = tab;
+  state.sub = "全部";
+  if (state.sprint && tab === "drill") state.sprint = false;
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.getElementById("sprintBtn").classList.toggle("active", state.sprint);
+  render();
+}
+
+function setStage(stage) {
+  state.stage = stage;
+  state.revealed = {};
+  document.querySelectorAll(".stage-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.stage) === stage));
+  render();
+}
+
+function setSub(sub) {
+  state.sub = sub;
+  render();
+}
+
+function toggleSprint() {
+  state.sprint = !state.sprint;
+  if (state.sprint && state.tab === "drill") {
+    state.tab = "t0";
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === "t0"));
+  }
+  document.getElementById("sprintBtn").classList.toggle("active", state.sprint);
+  if (state.sprint) {
+    state.stage = 3;
+    document.querySelectorAll(".stage-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.stage) === 3));
+    showToast("⚡ 已进入核心急救速通：自动优先抽查 T0+T1 红黄易忘卡！");
+  }
+  render();
+}
+
+function rateCard(id, status) {
+  const prev = state.srs[id] || { count: 0 };
+  state.srs[id] = { status, count: prev.count + 1, updated: Date.now() };
+  saveState();
+  if (status === "green") showToast(CHEERS[Math.floor(Math.random() * CHEERS.length)]);
+  else if (status === "red") showToast("🔴 已加入急救红榜，本轮优先置顶复抽！");
+  else showToast("🟡 已加入黄榜，睡前再扫一遍就彻底稳啦！");
+  render();
+}
+
+function toggleReveal(id) {
+  state.revealed[id] = !state.revealed[id];
+  render();
+}
+
+function formatL1(card) {
+  let raw = state.showChunks ? card.chunks : card.en;
+  let html = escapeHtml(raw);
+  html = html.replace(/ \| /g, '<span class="para-sep"></span>');
+  html = html.replace(/\[([^\]]+)\]/g, '<span class="slot-pill">[$1]</span>');
+  (card.blanks || []).forEach(w => {
+    const safe = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const reg = new RegExp("\\b(" + safe + ")\\b", "i");
+    html = html.replace(reg, '<span class="kw-hl">$1</span>');
+  });
+  if (state.showChunks) {
+    html = html.replace(/ \/ /g, '<span class="chunk-sep"> / </span>');
+  }
+  return html;
+}
+
+function formatL2(card) {
+  const isRev = !!state.revealed[card.id];
+  let html = escapeHtml(card.en);
+  html = html.replace(/ \| /g, '<span class="para-sep"></span>');
+  html = html.replace(/\[([^\]]+)\]/g, '<span class="slot-pill">[$1]</span>');
+  let idx = 0;
+  (card.blanks || []).forEach(w => {
+    const safe = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const reg = new RegExp("\\b(" + safe + ")\\b", "i");
+    const inputId = `${card.id}-b-${idx++}`;
+    const widthCh = Math.max(w.length + 2, 7);
+    if (isRev) {
+      html = html.replace(reg, `<span class="kw-hl">${escapeHtml(w)}</span>`);
+    } else {
+      html = html.replace(
+        reg,
+        `<input class="blank-input" id="${inputId}" data-ans="${escapeHtml(w)}" style="width:${widthCh}ch" placeholder="${escapeHtml(w[0])}..." autocomplete="off" autocapitalize="none" spellcheck="false" oninput="checkBlank(this)" />`
+      );
+    }
+  });
+  return html;
+}
+
+function checkBlank(input) {
+  const ans = (input.dataset.ans || "").trim().toLowerCase();
+  const val = (input.value || "").trim().toLowerCase();
+  input.classList.remove("ok", "err");
+  if (!val) return;
+  if (val === ans) input.classList.add("ok");
+  else if (val.length >= ans.length) input.classList.add("err");
+}
+
+function updateDashboard() {
+  const coreCards = CARDS.filter(c => c.tier === "t0" || c.tier === "t1");
+  const t2Cards = CARDS.filter(c => c.tier === "t2");
+  let red = 0, amber = 0, coreGreen = 0, t2Green = 0;
+  CARDS.forEach(c => {
+    const st = state.srs[c.id]?.status;
+    if (st === "red") red++;
+    else if (st === "amber") amber++;
+    if (st === "green") {
+      if (c.tier === "t2") t2Green++;
+      else coreGreen++;
+    }
+  });
+  const urgent = red + amber;
+  const pct = Math.round((coreGreen / coreCards.length) * 100);
+  const estMin = Math.max(1, Math.ceil((urgent > 0 ? urgent : 8) * 0.45));
+
+  document.getElementById("dashStats").innerHTML = `
+    <span class="pill pill-red">🔴 急救红榜 ${red}</span>
+    <span class="pill pill-amber">🟡 待巩固 ${amber}</span>
+    <span class="pill pill-green">⭐ 核心(T0+T1) ${coreGreen}/${coreCards.length}</span>
+    <span class="pill" style="background:var(--purple-bg);color:var(--purple)">📦 T2兜底 ${t2Green}/${t2Cards.length}</span>
+  `;
+  document.getElementById("progressLabel").textContent =
+    urgent > 0
+      ? `核心急救池剩余 ${urgent} 张 · 预计 ${estMin} 分钟扫完（T2 兜底不计入主进度，零压力）`
+      : `核心主线完成度（先通关 T0+T1，T2 进阶区按需查漏补缺）`;
+  document.getElementById("progressPct").textContent = pct + "%";
+  document.getElementById("progressFill").style.width = pct + "%";
+}
+
+function renderBanner() {
+  const el = document.getElementById("tierBanner");
+  if (state.sprint) {
+    el.innerHTML = `<div class="tier-banner">⚡ <b>睡前核心急救速通</b>：自动锁定你的 🔴 红榜与 🟡 黄榜（若尚未标记，则优先抽背 T0 14句母骨架）。</div>`;
+    return;
+  }
+  if (state.tab === "t0") {
+    el.innerHTML = `<div class="tier-banner">🔥 <b>T0 最高优先级（建议第 1 天先拿下）</b>：这 14 句是从全部 29 套模板里提炼的公共底座，背完它再去刷 T1 和 T2 省一半脑子！</div>`;
+  } else if (state.tab === "t1") {
+    el.innerHTML = `<div class="tier-banner">⭐ <b>T1 核心高频训练（考前主力）</b>：完整收录英一最高频的 <b>7 类大作文 + 10 类小作文（含押题会议纪要）</b>，三段原文一字不删！</div>`;
+  } else if (state.tab === "t2") {
+    el.innerHTML = `<div class="tier-banner t2-banner">📦 <b>T2 进阶 / 防冷门全集训练（独立兜底区）</b>：完整收录相对低频的 <b>双图表、文字材料、其余 5 类书信、3 类告示、4 类便签</b>（一字不砍）。先搞定 T0+T1 再来这里查漏补缺，绝不制造考前焦虑 ☁️</div>`;
+  } else {
+    el.innerHTML = ``;
+  }
+}
+
+function renderSubChips() {
+  const container = document.getElementById("subChips");
+  if (state.sprint) {
+    container.innerHTML = `<span class="chip active">⚡ 红黄急救队列（红榜置顶）</span>`;
+    return;
+  }
+  const list = CARDS.filter(c => c.tier === state.tab);
+  const subs = ["全部", ...Array.from(new Set(list.map(c => c.sub)))];
+  container.innerHTML = subs.map(s =>
+    `<button class="chip ${state.sub === s ? "active" : ""}" onclick="setSub('${escapeHtml(s)}')">${escapeHtml(s)}</button>`
+  ).join("");
+}
+
+function getFilteredCards() {
+  if (state.sprint) {
+    let list = CARDS.filter(c => {
+      const st = state.srs[c.id]?.status;
+      return st === "red" || st === "amber";
+    });
+    if (list.length === 0) {
+      list = CARDS.filter(c => c.tier === "t0" && state.srs[c.id]?.status !== "green");
+    }
+    const tierOrder = { t0: 0, t1: 1, t2: 2 };
+    const stOrder = { red: 0, amber: 1, undefined: 2 };
+    return [...list].sort((a, b) =>
+      (stOrder[state.srs[a.id]?.status] ?? 2) - (stOrder[state.srs[b.id]?.status] ?? 2) ||
+      tierOrder[a.tier] - tierOrder[b.tier]
+    );
+  }
+  let list = CARDS.filter(c => c.tier === state.tab);
+  if (state.sub !== "全部") list = list.filter(c => c.sub === state.sub);
+  const order = { red: 0, amber: 1, undefined: 2, green: 3 };
+  return [...list].sort((a, b) => (order[state.srs[a.id]?.status] ?? 2) - (order[state.srs[b.id]?.status] ?? 2));
+}
+
+function renderCards() {
+  const list = getFilteredCards();
+  const area = document.getElementById("contentArea");
+
+  if (list.length === 0) {
+    area.innerHTML = `
+      <div class="empty-state">
+        <div style="font-size:38px">☁️🎉</div>
+        <h3>这一区急救池已清零啦！</h3>
+        <p>小许超棒！可以去「🎯 30秒套题」练练口头套壳，或者去休息一下～</p>
+        <button class="primary-btn" onclick="toggleSprint()">返回完整分级库</button>
+      </div>`;
+    return;
+  }
+
+  const html = list.map(card => {
+    const st = state.srs[card.id]?.status || "";
+    const statusCls = st ? "status-" + st : "";
+    const isRev = !!state.revealed[card.id];
+    const isT2 = card.tier === "t2";
+
+    let bodyHtml = "";
+    if (state.stage === 1) {
+      bodyHtml = `
+        <div class="sent-box">${formatL1(card)}</div>
+        <div class="cn-box">${escapeHtml(card.cn)}</div>
+      `;
+    } else if (state.stage === 2) {
+      bodyHtml = `
+        <div class="sent-box">${formatL2(card)}</div>
+        <div class="cn-box">${escapeHtml(card.cn)}</div>
+        <div class="card-actions-top">
+          <button class="ghost-btn" onclick="toggleReveal('${card.id}')">${isRev ? "🙈 恢复挖空再拼写" : "👁 核对 / 显示答案"}</button>
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <div class="logic-box">
+          <div class="logic-title">🧠 无提示主动回忆 · 中文逻辑骨架</div>
+          <div class="logic-text">${escapeHtml(card.logic)}</div>
+          <textarea class="recall-area" placeholder="合上书，直接口头说出整段英文，或在这里盲打关键词自测..."></textarea>
+        </div>
+        <div class="card-actions-top">
+          <button class="ghost-btn" onclick="toggleReveal('${card.id}')">${isRev ? "🙈 盖上原文再背一遍" : "✨ 翻牌核对原句"}</button>
+        </div>
+        ${isRev ? `<div class="sent-box">${formatL1(card)}</div><div class="cn-box">${escapeHtml(card.cn)}</div>` : ""}
+      `;
+    }
+
+    return `
+      <div class="card ${statusCls}">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">${escapeHtml(card.title)}</h3>
+            <div class="card-meta">
+              <span class="tag ${isT2 ? 'tag-t2' : ''}">${escapeHtml(card.cat)} · ${escapeHtml(card.pos)}</span>
+              <span class="tag tag-reuse">${escapeHtml(card.reuse)}</span>
+            </div>
+          </div>
+          <button class="speak-btn" onclick="speakById('${card.id}')">🔊 听朗读</button>
+        </div>
+        ${bodyHtml}
+        <div class="tip-box">💡 ${escapeHtml(card.tip)}</div>
+        <div class="rate-row">
+          <button class="rate-btn rate-red ${st === 'red' ? 'selected' : ''}" onclick="rateCard('${card.id}','red')">🔴 卡壳重抽</button>
+          <button class="rate-btn rate-amber ${st === 'amber' ? 'selected' : ''}" onclick="rateCard('${card.id}','amber')">🟡 有点磕绊</button>
+          <button class="rate-btn rate-green ${st === 'green' ? 'selected' : ''}" onclick="rateCard('${card.id}','green')">🟢 脱口而出</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  area.innerHTML = `<div class="card-list">${html}</div>`;
+}
+
+function speakById(id) {
+  const c = CARDS.find(x => x.id === id);
+  if (c) speakText(c.en);
+}
+
+/* ===== Tab 4: 30秒套题 + 18时代背景 + 11社会背景 + 5大押题词库 ===== */
+function nextDrill() {
+  let next = Math.floor(Math.random() * DRILLS.length);
+  if (next === state.drillIdx && DRILLS.length > 1) next = (next + 1) % DRILLS.length;
+  state.drillIdx = next;
+  stopTimer();
+  state.timerSec = 30;
+  renderDrillTab();
+}
+function startTimer() {
+  stopTimer();
+  state.timerSec = 30;
+  updateTimerUI();
+  state.timerId = setInterval(() => {
+    state.timerSec--;
+    updateTimerUI();
+    if (state.timerSec <= 0) {
+      stopTimer();
+      showToast("⏰ 30 秒到！能顺畅把词槽套进模板，考场就稳啦！");
+    }
+  }, 1000);
+}
+function stopTimer() { if (state.timerId) { clearInterval(state.timerId); state.timerId = null; } }
+function updateTimerUI() { const el = document.getElementById("timerPill"); if (el) el.textContent = "⏱ " + state.timerSec + "s"; }
+
+function renderDrillTab() {
+  const d = DRILLS[state.drillIdx];
+  const area = document.getElementById("contentArea");
+
+  const eraHtml = ERA_PHRASES.map(e => `
+    <div class="word-item" onclick="speakText('${escapeHtml(e.en).replace(/'/g, "\\'")}')">
+      <div class="word-en">🔊 ${escapeHtml(e.en)}</div>
+      <div class="word-cn">${escapeHtml(e.cn)}</div>
+    </div>
+  `).join("");
+
+  const socialHtml = SOCIAL_BACKGROUNDS.map(e => `
+    <div class="word-item" onclick="speakText('${escapeHtml(e.en).replace(/'/g, "\\'")}')">
+      <div class="word-en">🔊 ${escapeHtml(e.en)}</div>
+      <div class="word-cn">${escapeHtml(e.cn)}</div>
+    </div>
+  `).join("");
+
+  const banksHtml = TOPIC_BANKS.map(b => `
+    <div class="bank-card">
+      <div style="font-size:15px;font-weight:800;color:var(--sky-900)">${escapeHtml(b.name)}</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px">${escapeHtml(b.tag)}（点击词条朗读）</div>
+      <div class="bank-grid">
+        ${b.words.map(([en, cn]) => `
+          <div class="word-item" onclick="speakText('${escapeHtml(en).replace(/'/g, "\\'")}')">
+            <div class="word-en">${escapeHtml(en)}</div>
+            <div class="word-cn">${escapeHtml(cn)}</div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+
+  area.innerHTML = `
+    <div class="drill-card" style="margin-top:12px">
+      <div class="drill-top">
+        <span class="tag">${escapeHtml(d.type)}</span>
+        <span class="timer-pill" id="timerPill">⏱ ${state.timerSec}s</span>
+      </div>
+      <h3 style="margin:10px 0 4px;font-size:17px;color:var(--sky-900)">${escapeHtml(d.title)}</h3>
+      <p style="margin:0;font-size:13.5px;color:#475569">${escapeHtml(d.desc)}</p>
+      <div class="tip-box" style="margin-top:10px">🧭 推荐调用模板：<b>${escapeHtml(d.template)}</b></div>
+      <div style="margin-top:11px;font-size:12.5px;font-weight:700;color:var(--sky-600)">点击词槽听发音，30 秒内口头把它们套进你背好的母骨架里：</div>
+      <div class="slot-chips">
+        ${d.slots.map(s => `<span class="slot-chip" onclick="speakText('${escapeHtml(s).replace(/'/g, "\\'")}')">🔊 ${escapeHtml(s)}</span>`).join("")}
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+        <button class="primary-btn" onclick="startTimer()">▶ 开始 30 秒口头套题</button>
+        <button class="ghost-btn" onclick="nextDrill()">🎲 随机换一道押题</button>
+      </div>
+    </div>
+
+    <div class="bank-card">
+      <div style="font-size:15px;font-weight:800;color:var(--sky-900)">✨ 全部 18 个万能时代背景（In an age of ...）</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px">完整收录自《诗兄模板》第 9 页，直接填入开头句，点击听发音</div>
+      <div class="bank-grid">${eraHtml}</div>
+    </div>
+
+    <div class="bank-card">
+      <div style="font-size:15px;font-weight:800;color:var(--sky-900)">🌆 全部 11 个高频社会背景短语</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px">完整收录自《诗兄模板》第 9 页，用于原因/背景展开，点击听发音</div>
+      <div class="bank-grid">${socialHtml}</div>
+    </div>
+
+    ${banksHtml}
+  `;
+}
+
+function resetProgress() {
+  if (!confirm("确定要清空所有红/黄/绿背诵标记吗？")) return;
+  state.srs = {};
+  state.revealed = {};
+  saveState();
+  showToast("已重置全部进度，重新出发！");
+  render();
+}
+
+function render() {
+  updateDashboard();
+  renderBanner();
+  const controls = document.getElementById("controlsBar");
+  if (state.tab === "drill") {
+    controls.style.display = "none";
+    renderDrillTab();
+  } else {
+    controls.style.display = "block";
+    renderSubChips();
+    renderCards();
+  }
+}
+
+loadState();
+render();
+</script>
+</body>
+</html>
