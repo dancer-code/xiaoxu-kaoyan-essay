@@ -333,6 +333,13 @@
     cursor: pointer;
     white-space: nowrap;
     flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .speak-btn.playing {
+    background: linear-gradient(135deg, #3b82f6, #0ea5e9);
+    border-color: #2563eb;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(59, 130, 246, 0.3);
   }
 
   .sent-box {
@@ -524,7 +531,7 @@
       <div class="chips" id="subChips"></div>
       <div class="mini-tools">
         <button class="mini-btn active" id="chunkBtn" onclick="toggleChunks()">/ 意群</button>
-        <button class="mini-btn" id="speedBtn" onclick="toggleSpeed()">🔊 0.9x</button>
+        <button class="mini-btn" id="speedBtn" onclick="toggleSpeed()">🎙️ 1.0x</button>
       </div>
     </div>
   </div>
@@ -561,7 +568,8 @@ let state = {
   sub: "全部",
   sprint: false,
   showChunks: true,
-  rate: 0.9,
+  rate: 1.0,
+  playingKey: null,
   srs: {},
   revealed: {},
   drillIdx: 0,
@@ -604,22 +612,96 @@ function cleanTextForSpeech(en) {
     .trim();
 }
 
-function speakText(text) {
+const AUDIO_BASE = (location.protocol === "file:")
+  ? "https://dancer-code.github.io/xiaoxu-kaoyan-essay/audio/"
+  : "./audio/";
+let currentAudio = null;
+
+function stopAudio() {
+  if (currentAudio) {
+    try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {}
+    currentAudio = null;
+  }
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  state.playingKey = null;
+  syncSpeakButtons();
+}
+
+function syncSpeakButtons() {
+  document.querySelectorAll(".speak-btn[data-audio-key]").forEach(btn => {
+    const isPlaying = btn.dataset.audioKey === state.playingKey;
+    btn.classList.toggle("playing", isPlaying);
+    btn.textContent = isPlaying ? "⏸ 暂停朗读" : "🎙️ 真人朗读";
+  });
+}
+
+function fallbackSpeech(text) {
   if (!("speechSynthesis" in window)) {
-    showToast("当前浏览器暂不支持朗读，建议点击右上角用 Safari / Chrome 打开～");
+    showToast("离线状态下浏览器不支持语音，联网即可听真人播音音质～");
     return;
   }
-  window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(cleanTextForSpeech(text));
+  const voices = window.speechSynthesis.getVoices() || [];
+  const preferred = voices.find(v => /Ava|Jenny|Aria|Sonia|Samantha.*Enhanced|Google US English|Natural/i.test(v.name))
+    || voices.find(v => /^en[-_]US/i.test(v.lang));
+  if (preferred) u.voice = preferred;
   u.lang = "en-US";
   u.rate = state.rate;
+  u.onend = () => { state.playingKey = null; syncSpeakButtons(); };
   window.speechSynthesis.speak(u);
 }
 
+function playAudioKey(key, fallbackText) {
+  if (state.playingKey === key) {
+    stopAudio();
+    return;
+  }
+  stopAudio();
+  state.playingKey = key;
+  syncSpeakButtons();
+
+  const audio = new Audio(AUDIO_BASE + key + ".mp3");
+  audio.playbackRate = state.rate;
+  currentAudio = audio;
+
+  audio.onended = () => {
+    if (currentAudio === audio) {
+      state.playingKey = null;
+      currentAudio = null;
+      syncSpeakButtons();
+    }
+  };
+  audio.onerror = () => {
+    if (currentAudio === audio) {
+      currentAudio = null;
+      if (fallbackText) {
+        fallbackSpeech(fallbackText);
+      } else {
+        state.playingKey = null;
+        syncSpeakButtons();
+        showToast("音频加载失败，请检查网络或稍后重试～");
+      }
+    }
+  };
+  const p = audio.play();
+  if (p && typeof p.catch === "function") {
+    p.catch(() => {
+      if (currentAudio === audio) {
+        currentAudio = null;
+        if (fallbackText) fallbackSpeech(fallbackText);
+        else { state.playingKey = null; syncSpeakButtons(); }
+      }
+    });
+  }
+}
+
 function toggleSpeed() {
-  state.rate = state.rate === 0.9 ? 1.05 : state.rate === 1.05 ? 0.78 : 0.9;
-  document.getElementById("speedBtn").textContent = "🔊 " + state.rate + "x";
-  showToast("朗读语速已切换为 " + state.rate + "x");
+  state.rate = state.rate === 1.0 ? 0.85 : state.rate === 0.85 ? 1.15 : 1.0;
+  document.getElementById("speedBtn").textContent = "🎙️ " + state.rate + "x";
+  if (currentAudio) currentAudio.playbackRate = state.rate;
+  showToast("真人语速已切换为 " + state.rate + "x");
 }
 
 function toggleChunks() {
@@ -869,7 +951,7 @@ function renderCards() {
               <span class="tag tag-reuse">${escapeHtml(card.reuse)}</span>
             </div>
           </div>
-          <button class="speak-btn" onclick="speakById('${card.id}')">🔊 听朗读</button>
+          <button class="speak-btn ${state.playingKey === card.id ? 'playing' : ''}" data-audio-key="${card.id}" onclick="speakById('${card.id}')">${state.playingKey === card.id ? '⏸ 暂停朗读' : '🎙️ 真人朗读'}</button>
         </div>
         ${bodyHtml}
         <div class="tip-box">💡 ${escapeHtml(card.tip)}</div>
@@ -887,7 +969,7 @@ function renderCards() {
 
 function speakById(id) {
   const c = CARDS.find(x => x.id === id);
-  if (c) speakText(c.en);
+  if (c) playAudioKey(id, c.en);
 }
 
 /* ===== Tab 4: 30秒套题 + 18时代背景 + 11社会背景 + 5大押题词库 ===== */
@@ -919,27 +1001,27 @@ function renderDrillTab() {
   const d = DRILLS[state.drillIdx];
   const area = document.getElementById("contentArea");
 
-  const eraHtml = ERA_PHRASES.map(e => `
-    <div class="word-item" onclick="speakText('${escapeHtml(e.en).replace(/'/g, "\\'")}')">
-      <div class="word-en">🔊 ${escapeHtml(e.en)}</div>
+  const eraHtml = ERA_PHRASES.map((e, i) => `
+    <div class="word-item" onclick="playAudioKey('era-${i}', '${escapeHtml(e.en).replace(/'/g, "\\'")}')">
+      <div class="word-en">🎙️ ${escapeHtml(e.en)}</div>
       <div class="word-cn">${escapeHtml(e.cn)}</div>
     </div>
   `).join("");
 
-  const socialHtml = SOCIAL_BACKGROUNDS.map(e => `
-    <div class="word-item" onclick="speakText('${escapeHtml(e.en).replace(/'/g, "\\'")}')">
-      <div class="word-en">🔊 ${escapeHtml(e.en)}</div>
+  const socialHtml = SOCIAL_BACKGROUNDS.map((e, i) => `
+    <div class="word-item" onclick="playAudioKey('soc-${i}', '${escapeHtml(e.en).replace(/'/g, "\\'")}')">
+      <div class="word-en">🎙️ ${escapeHtml(e.en)}</div>
       <div class="word-cn">${escapeHtml(e.cn)}</div>
     </div>
   `).join("");
 
-  const banksHtml = TOPIC_BANKS.map(b => `
+  const banksHtml = TOPIC_BANKS.map((b, bi) => `
     <div class="bank-card">
       <div style="font-size:15px;font-weight:800;color:var(--sky-900)">${escapeHtml(b.name)}</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:2px">${escapeHtml(b.tag)}（点击词条朗读）</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px">${escapeHtml(b.tag)}（点击词条听真人发音）</div>
       <div class="bank-grid">
-        ${b.words.map(([en, cn]) => `
-          <div class="word-item" onclick="speakText('${escapeHtml(en).replace(/'/g, "\\'")}')">
+        ${b.words.map(([en, cn], wi) => `
+          <div class="word-item" onclick="playAudioKey('tb-${bi}-${wi}', '${escapeHtml(en).replace(/'/g, "\\'")}')">
             <div class="word-en">${escapeHtml(en)}</div>
             <div class="word-cn">${escapeHtml(cn)}</div>
           </div>
@@ -957,9 +1039,9 @@ function renderDrillTab() {
       <h3 style="margin:10px 0 4px;font-size:17px;color:var(--sky-900)">${escapeHtml(d.title)}</h3>
       <p style="margin:0;font-size:13.5px;color:#475569">${escapeHtml(d.desc)}</p>
       <div class="tip-box" style="margin-top:10px">🧭 推荐调用模板：<b>${escapeHtml(d.template)}</b></div>
-      <div style="margin-top:11px;font-size:12.5px;font-weight:700;color:var(--sky-600)">点击词槽听发音，30 秒内口头把它们套进你背好的母骨架里：</div>
+      <div style="margin-top:11px;font-size:12.5px;font-weight:700;color:var(--sky-600)">点击词槽听真人发音，30 秒内口头把它们套进你背好的母骨架里：</div>
       <div class="slot-chips">
-        ${d.slots.map(s => `<span class="slot-chip" onclick="speakText('${escapeHtml(s).replace(/'/g, "\\'")}')">🔊 ${escapeHtml(s)}</span>`).join("")}
+        ${d.slots.map((s, si) => `<span class="slot-chip" onclick="playAudioKey('dr-${state.drillIdx}-${si}', '${escapeHtml(s).replace(/'/g, "\\'")}')">🎙️ ${escapeHtml(s)}</span>`).join("")}
       </div>
       <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
         <button class="primary-btn" onclick="startTimer()">▶ 开始 30 秒口头套题</button>
